@@ -43,13 +43,15 @@ const projects: Project[] = [
     description:
       "Technology platform helping protect and support missing autistic individuals and their families.",
     impact:
-      "Leading development of a production React + .NET 8 platform with JWT, OAuth, 2FA, and HIPAA-style compliance — improving performance by 70% while scaling for high community usage.",
+      "Leading development of a production awareness site (HTML/CSS/JS), React Native community app, and light staff admin on a .NET 8 / Azure stack — with JWT, OAuth, and community-scale case workflows.",
     stack: [
-      "React",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React Native",
+      "Expo",
       ".NET 8",
       "Azure SQL",
-      "Azure App Service",
-      "React Native",
     ],
     status: "Production / Active Client",
     link: "https://241runnersawareness.org",

@@ -96,11 +96,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "Native SwiftUI client (local-first SwiftData) with Supabase for auth, PostgreSQL, RLS, Edge Functions, and StoreKit subscriptions.",
     developmentFocus:
-      "Not live yet — preparing Shuchu Focus 1.0 (build 5) for App Store Connect upload/resubmit after the Guideline 2.5.1 Screen Time fix; Family Controls entitlement still pending.",
-    trackerPhase: "App Store Prep",
-    trackerProgress: 85,
+      "Shuchu Focus 1.0 (build 5) is WAITING_FOR_REVIEW after the Guideline 2.5.1 Screen Time strip; Family Controls entitlement still pending for a later Focus Protection release.",
+    trackerPhase: "App Store Connect",
+    trackerProgress: 90,
     trackerDetail:
-      "Not on the App Store yet — build 5 ready locally; ASC resubmit next.",
+      "ASC WAITING_FOR_REVIEW on Shuchu Focus 1.0 (build 5) — Screen Time APIs removed.",
     lessonsLearned:
       "App Store review forces hard product trade-offs — Focus Protection as Unavailable beats blocking the whole 1.0 submission.",
   },
@@ -148,11 +148,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "Next.js web + Flutter iOS clients on Supabase Auth/Postgres/RLS, with Edge Functions for Pilot Brief AI and trusted server workflows.",
     developmentFocus:
-      "Live beta at daypilot.co — finishing Nest→Supabase cutover, Pilot Brief AI secrets, Google OAuth, and Flutter iOS polish.",
+      "Live beta at daypilot.co — Nest→Supabase cutover continuing, Google OAuth credentials pending, Flutter iOS at 1.0.0+8 with EventKit integration.",
     trackerPhase: "In Development",
-    trackerProgress: 78,
+    trackerProgress: 82,
     trackerDetail:
-      "Live beta — Supabase migration and Flutter iOS in progress.",
+      "Live beta — Supabase web advancing; Flutter iOS build 8 / EventKit in flight.",
     lessonsLearned:
       "A live beta surfaces real scheduling friction fast — users need instant availability clarity before AI suggestions add value.",
   },
@@ -203,11 +203,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "React + Vite web app with Supabase auth/Postgres/RLS, a FastAPI Python service for retailer sync and alert jobs, and GitHub Pages for the frontend.",
     developmentFocus:
-      "Live at rigscout.co — product phases shipped; connecting live retailer credentials/feeds and optional PC hero polish.",
+      "Live at rigscout.co — multi-retailer price ingestion (Newegg/Micro Center) wired with credential-gated live adapters; catalog no longer demo-only in prod.",
     trackerPhase: "Live Beta",
-    trackerProgress: 88,
+    trackerProgress: 92,
     trackerDetail:
-      "Platform live — catalog, Build Lab, alerts, and Learn shipped; retailer keys next.",
+      "Platform live — retailer feed adapters + Build Lab/alerts shipped; expand live retailer keys.",
     lessonsLearned:
       "A production-safe empty catalog beats demo data in prod — real retailer feeds must be explicit before the product feels trustworthy.",
     orbitPosition: [0.95, -0.25, 0.7],
@@ -258,11 +258,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "React + TypeScript SPA with Supabase backend, PostgreSQL for relational data, and real-time channels for chat and community updates.",
     developmentFocus:
-      "Production at bookmarked.online — polishing community features and finishing Stripe web + iOS IAP verification.",
+      "Production at bookmarked.online — Book Club hub, share/deep links, and bookshelf UX shipping; Stripe web + iOS IAP verification still polishing.",
     trackerPhase: "Live in Production",
     trackerProgress: 100,
     trackerDetail:
-      "Production web + iOS — community and premium polish ongoing.",
+      "Production web + iOS — community hub and share flows live; premium polish ongoing.",
     lessonsLearned:
       "A live client platform proves community features drive retention — readers stay when they connect around shared stories.",
   },
@@ -313,28 +313,31 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "React Native + Expo mobile client, Supabase for auth and data, Plaid for financial account aggregation, and AI layer for natural-language financial insights.",
     developmentFocus:
-      "Local MVP ~72% — auth, onboarding, Plaid Link, bills, goals, Safe to Spend, and credit monitor live; hosted Supabase/Stripe/TestFlight next.",
+      "Local MVP ~75% — auth, onboarding, Plaid Link, bills, goals, Safe to Spend, credit monitor, and marketing site live; hosted Supabase/Stripe/TestFlight still owner-gated.",
     trackerPhase: "In Development",
-    trackerProgress: 72,
+    trackerProgress: 75,
     trackerDetail:
-      "Local financial MVP shipping — owner deploy integrations next.",
+      "Local financial MVP + marketing site — hosted deploy integrations next.",
     lessonsLearned:
       "Empty states beat fake balances — Plaid-linked truth has to land before AI explanations earn trust.",
   },
   {
     id: "241runners",
-    name: "241 Runners",
-    category: "Missing Person Awareness and Community Safety App",
+    name: "241 Runners Awareness",
+    category: "Missing Person Awareness Platform",
     synopsis:
-      "241 Runners is a community-driven mobile app for missing person cases, sighting reports, and real-time alerts that help families and responders act faster.",
+      "241 Runners Awareness is a community safety platform — public website, mobile app, and light staff admin — for missing person cases, sighting reports, and real-time alerts that help families and responders act faster.",
     longDescription:
-      "241 Runners connects families, volunteers, and responders around active missing person cases — with secure profiles, map-based sightings, photo evidence, push alerts, and Apple/Google sign-in built for privacy and community response.",
+      "241 Runners Awareness connects families, volunteers, and responders around active missing person cases. The public site is built with HTML, CSS, and JavaScript; the community mobile app adds secure profiles, map-based sightings, photo evidence, push alerts, and Apple/Google sign-in. A companion staff admin app supports case review without splitting the product story.",
     icon: asset("241runners", "icon.webp"),
     screenshots: [asset("241runners", "screenshot-01.webp")],
     screenshotAlts: [
       "241 Runners mobile sign-in screen with Apple and Google authentication",
     ],
     technologies: [
+      "HTML",
+      "CSS",
+      "JavaScript",
       "React Native",
       "Expo",
       "TypeScript",
@@ -345,7 +348,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Maps & location",
     ],
     status: "Client Project",
-    statusLabel: "Missing Person Safety App",
+    statusLabel: "Missing Person Safety Platform",
     accent: "#C1392B",
     liveUrl: "https://241runnersawareness.org",
     caseStudyUrl: "/projects/241runners/",
@@ -356,23 +359,25 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     problem:
       "Families and communities lack a fast, connected way to share verified missing person information, report sightings, and alert nearby helpers in real time.",
     solution:
-      "241 Runners puts case browsing, GPS sighting reports, secure auth, and push alerts in one mobile app so communities can respond faster and help reunite families.",
+      "241 Runners Awareness puts a public awareness site, case browsing, GPS sighting reports, secure auth, and push alerts in one platform so communities can respond faster and help reunite families.",
     features: [
+      "Public awareness website (HTML, CSS, JavaScript)",
       "Active missing person case browsing",
       "Sighting reports with photos and GPS location",
       "Interactive map of nearby cases and alerts",
       "Push notifications for new cases and updates",
       "Apple Sign-In and Google Sign-In",
       "Role-aware profiles for parents, guardians, and responders",
+      "Staff admin companion for case review (supporting surface)",
     ],
     architecture:
-      "React Native + Expo mobile client with a .NET 8 API on Azure, Azure SQL for case data, secure auth, and push notifications for community alerts.",
+      "Static HTML/CSS/JavaScript public site, React Native + Expo community app, and a light Expo staff admin companion on a shared .NET 8 API (Azure + Azure SQL) with secure auth and push notifications.",
     developmentFocus:
-      "iOS 1.0.1 build 166 in App Review — black App Store icon, profile/map fixes, edge-to-edge polish.",
+      "Public iOS 1.0.1 build 169 in App Review (ATT removed + opaque icon). Staff admin companion is on TestFlight/ASC as a supporting surface — not a separate portfolio focus.",
     trackerPhase: "App Store Connect",
-    trackerProgress: 96,
+    trackerProgress: 97,
     trackerDetail:
-      "ASC WAITING_FOR_REVIEW on build 166 with updated icon + profile photo/role/date + map resilience.",
+      "ASC WAITING_FOR_REVIEW on public build 169; admin companion on TestFlight (build 9) as supporting ops tooling.",
     lessonsLearned:
       "Mission-critical safety apps need privacy-first auth and clear emergency disclaimers before feature expansion earns trust.",
     orbitPosition: [-0.9, 0.45, -0.35],
@@ -430,11 +435,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "React Native + Expo with Supabase backend, encrypted local storage for sensitive fields, and biometric gate for app access.",
     developmentFocus:
-      "Live on the App Store as GRIDLOCK Inventory 1.0 — active maintenance, stability fixes, and post-launch polish.",
+      "Live on the App Store as GRIDLOCK Inventory 1.0 — maintenance focused on auth/session reliability and post-launch polish.",
     trackerPhase: "Live / Maintenance",
     trackerProgress: 100,
     trackerDetail:
-      "App Store live (1.0) — maintenance and post-launch updates in progress.",
+      "App Store live (1.0) — sign-in persistence and stability polish ongoing.",
     lessonsLearned:
       "Privacy-first inventory needs encrypted serials and sanitized shares before any social or billing surface ships.",
   },
@@ -483,11 +488,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "Expo/React Native iOS client in a Turborepo monorepo with shared TypeScript packages; Supabase planned for auth, Postgres, and realtime as the product leaves mock-data prototyping.",
     developmentFocus:
-      "iOS Expo MVP in active build — lobbies, discover, chat, and profile shells shipping against shared packages; backend wiring next.",
+      "iOS Expo MVP advancing — lobbies with live game cover art, discover swipe physics, chat/profile shells, and custom app icon; Supabase auth/backend still next.",
     trackerPhase: "In Development",
-    trackerProgress: 42,
+    trackerProgress: 55,
     trackerDetail:
-      "Mobile monorepo MVP — lobbies and discover UI live; auth/backend next.",
+      "Mobile monorepo MVP — lobbies, covers, and swipe discover live; auth/backend next.",
     lessonsLearned:
       "Shared packages pay off early in a social app — types and UI tokens keep swipe, lobbies, and chat from drifting while the product is still mock-driven.",
     orbitPosition: [0.4, 0.95, 0.55],

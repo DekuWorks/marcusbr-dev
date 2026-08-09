@@ -13,7 +13,7 @@
 | Motion | Framer Motion only — **do not add GSAP** unless a clear gap appears |
 | Page | Hero → CurrentlyBuilding → Featured → About → Tech → Experience → CTA |
 | Liquid | Full-page WebGL liquid metal backdrop; interaction bus in `hooks/useLiquidInteraction` |
-| Data | Projects: `shuchu`, `daypilot`, `bookmarked`, `avryo`, `gridlock`. Experience includes **241Runners Awareness**. **ForgeOne** not in data — omit until real assets exist |
+| Data | Projects include `shuchu`, `questbound`, `daypilot`, `rigscout`, `241runners`, `bookmarked`, `avryo`, `gridlock`. **241 Admin** stays inside 241 Runners Awareness (not a separate node). **ForgeOne** not in data — omit until real assets exist |
 | SEO / hosting | Preserve `lib/seo.ts`, CNAME, GitHub Pages workflow |
 
 ## Reuse

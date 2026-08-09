@@ -9,7 +9,7 @@ The site keeps the **jade green palette** (`#3EB489`, `#4ADE9A`, jade borders/gl
 
 **Upgrade:** Marcus OS — 3D Portfolio (motion-first pivot)  
 **Started:** July 29, 2026  
-**Last updated:** July 29, 2026 (Phases 35–36, 40 partial complete)
+**Last updated:** August 9, 2026 (project progress sync + 241 Runners Awareness tags)
 
 ---
 
@@ -115,6 +115,7 @@ The site keeps the **jade green palette** (`#3EB489`, `#4ADE9A`, jade borders/gl
 
 ### Completed
 
+- [x] August 9, 2026 — Synced Active Builds / featured project progress from live repos; Questbound live on marcusbr.dev; 241 Runners Awareness stack tags include HTML/CSS/JavaScript (website); 241 Admin noted as supporting surface only (no separate featured card)
 - [x] Phase 1 — Full codebase audit (`docs/3d-portfolio-audit.md`)
 - [x] Phase 2 — Installed `three`, `@react-three/fiber`, `@react-three/drei`; build verified
 - [x] Phase 3 — `components/three/` + `components/motion/` scaffold
@@ -160,6 +161,7 @@ The site keeps the **jade green palette** (`#3EB489`, `#4ADE9A`, jade borders/gl
 - **ForgeOne phases 17–21, scroll-driven 3D (22–24), full E2E/Playwright suite** — intentionally deferred.
 - **Analytics** — set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` in production env to enable; no secrets in repo.
 - **Fonts** — `next/font` self-hosts Geist; no Google Fonts CDN preconnect required.
-- **5 featured projects:** Shuchu, DayPilot, Bookmarked, Avryo, Gridlock.
+- **Featured products (data):** Shuchu, Questbound, DayPilot, RigScout, 241 Runners Awareness, Bookmarked, Avryo, Gridlock.
+- **241 Admin** is not a separate featured/currently-building focus — mentioned lightly inside 241 Runners Awareness only.
 - **11 orphaned components** exist (e.g. `ApexBanner`, `Contact`) — reuse patterns, don't delete yet.
 - Shuchu marketing pages (`/shuchu/*`) use a separate light theme — out of scope for Marcus OS hero.
