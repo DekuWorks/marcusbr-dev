@@ -55,7 +55,7 @@ export default function CurrentlyBuilding() {
         <div
           style={
             {
-              "--carousel-card-width": "min(calc(100vw - 2.5rem), 280px)",
+              "--carousel-card-width": "min(85vw, 280px)",
             } as React.CSSProperties
           }
           className="carousel-track carousel-track-centered flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] lg:snap-none lg:overflow-visible lg:gap-4"
@@ -66,7 +66,7 @@ export default function CurrentlyBuilding() {
             <ScrollReveal
               key={project.id}
               delay={index * 0.06}
-              className="carousel-card-centered h-full shrink-0 sm:w-[300px] sm:snap-start lg:w-auto lg:shrink"
+              className="carousel-card-centered h-full shrink-0 snap-start sm:w-[300px] lg:w-auto lg:shrink"
             >
               <article role="listitem" className="h-full">
                 <TiltCard maxTilt={5} className="h-full">

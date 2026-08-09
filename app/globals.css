@@ -1180,20 +1180,19 @@ body {
   border-radius: 9999px;
 }
 
-/* Mobile: center cards in viewport with symmetric scroll padding */
+/*
+ * Mobile carousels: start-aligned with a next-card peek.
+ * Symmetric center padding + snap-center made first/last cards
+ * unreachable on small viewports (scroll stuck on the middle).
+ */
 @media (max-width: 639px) {
   .carousel-track-centered {
     margin-inline: -1rem;
     width: calc(100% + 2rem);
-    padding-inline: max(
-      1rem,
-      calc((100vw - var(--carousel-card-width, 300px)) / 2)
-    );
-    scroll-padding-inline: max(
-      1rem,
-      calc((100vw - var(--carousel-card-width, 300px)) / 2)
-    );
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
     scrollbar-width: none;
+    overscroll-behavior-x: contain;
   }
 
   .carousel-track-centered::-webkit-scrollbar {
@@ -1201,10 +1200,16 @@ body {
   }
 
   .carousel-card-centered {
-    width: var(--carousel-card-width, 300px);
+    width: var(--carousel-card-width, min(85vw, 300px));
     max-width: calc(100vw - 2.5rem);
     flex-shrink: 0;
-    scroll-snap-align: center;
+    scroll-snap-align: start;
+  }
+
+  /* Trailing spacer so the last card can scroll fully into view */
+  .carousel-track-centered::after {
+    content: "";
+    flex: 0 0 1rem;
   }
 }
 

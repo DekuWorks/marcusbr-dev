@@ -134,7 +134,7 @@ export default function FeaturedProjects() {
             onScroll={updateScrollState}
             style={
               {
-                "--carousel-card-width": "min(calc(100vw - 2.5rem), 320px)",
+                "--carousel-card-width": "min(85vw, 320px)",
               } as React.CSSProperties
             }
             className="carousel-track carousel-track-centered flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xl sm:gap-6"
@@ -143,7 +143,7 @@ export default function FeaturedProjects() {
               <ScrollReveal
                 key={project.id}
                 delay={index * 0.05}
-                className="carousel-card-centered h-full shrink-0 sm:w-[340px] sm:snap-start lg:w-[min(100%,380px)] xl:w-[min(100%,400px)]"
+                className="carousel-card-centered h-full shrink-0 snap-start sm:w-[340px] lg:w-[min(100%,380px)] xl:w-[min(100%,400px)]"
               >
                 <FeaturedProjectCarouselCard
                   project={project}

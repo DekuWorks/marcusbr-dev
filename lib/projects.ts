@@ -577,7 +577,6 @@ export const FEATURED_PROJECT_ORDER = [
 
 /** Alphabetical display order for Active Focus Areas / Currently Building. */
 export const CURRENTLY_BUILDING_ORDER = [
-  "241admin",
   "241runners",
   "avryo",
   "bookmarked",
