@@ -20,14 +20,15 @@ export type PortfolioNeuralNode = {
 };
 
 const PROJECT_ORBIT: Record<string, [number, number, number]> = {
-  shuchu: [1.15, 0.35, 0.2],
-  questbound: [0.4, 0.95, 0.55],
-  daypilot: [0.55, 0.85, -0.75],
-  rigscout: [0.95, -0.25, 0.7],
+  "241admin": [-1.05, 0.55, -0.15],
   "241runners": [-0.9, 0.45, -0.35],
-  bookmarked: [-0.7, 0.65, -0.7],
   avryo: [-1.15, 0.15, 0.25],
+  bookmarked: [-0.7, 0.65, -0.7],
+  daypilot: [0.55, 0.85, -0.75],
   gridlock: [-0.35, -0.75, 0.85],
+  questbound: [0.4, 0.95, 0.55],
+  rigscout: [0.95, -0.25, 0.7],
+  shuchu: [1.15, 0.35, 0.2],
 };
 
 export const SECTION_NODES: PortfolioNeuralNode[] = [

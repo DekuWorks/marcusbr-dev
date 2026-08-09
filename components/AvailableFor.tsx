@@ -11,10 +11,10 @@ import {
 import SectionHeader from "./SectionHeader";
 
 const opportunities = [
-  { icon: Layout, label: "Senior Frontend Roles" },
-  { icon: Layers, label: "Full Stack Development" },
   { icon: Brain, label: "AI Engineering Projects" },
   { icon: Briefcase, label: "Contract Consulting" },
+  { icon: Layers, label: "Full Stack Development" },
+  { icon: Layout, label: "Senior Frontend Roles" },
   { icon: Rocket, label: "Startup MVP Development" },
 ];
 

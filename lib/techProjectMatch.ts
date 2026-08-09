@@ -22,5 +22,5 @@ export function projectUsesTechnology(
 export function getProjectsForTechnology(techName: string): FeaturedProject[] {
   return FEATURED_PROJECTS.filter((project) =>
     projectUsesTechnology(project, techName),
-  );
+  ).sort((a, b) => a.name.localeCompare(b.name));
 }

@@ -46,6 +46,8 @@ export type FeaturedProject = {
   deviceFrame?: boolean;
   /** Optional 3D orbit position [x, y, z] for hero scene nodes. */
   orbitPosition?: [number, number, number];
+  /** Sibling / companion products shown as linked projects on the case study. */
+  relatedProjectIds?: string[];
 };
 
 const asset = (id: string, file: string) => `/projects/${id}/${file}`;
@@ -368,19 +370,80 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Push notifications for new cases and updates",
       "Apple Sign-In and Google Sign-In",
       "Role-aware profiles for parents, guardians, and responders",
-      "Staff admin companion for case review (supporting surface)",
+      "Linked staff ops via the 241 Admin companion app",
     ],
     architecture:
-      "Static HTML/CSS/JavaScript public site, React Native + Expo community app, and a light Expo staff admin companion on a shared .NET 8 API (Azure + Azure SQL) with secure auth and push notifications.",
+      "Static HTML/CSS/JavaScript public site, React Native + Expo community app, and the linked 241 Admin Expo companion on a shared .NET 8 API (Azure + Azure SQL) with secure auth and push notifications.",
     developmentFocus:
-      "Public iOS 1.0.1 build 169 in App Review (ATT removed + opaque icon). Staff admin companion is on TestFlight/ASC as a supporting surface — not a separate portfolio focus.",
+      "Public iOS 1.0.1 build 169 in App Review (ATT removed + opaque icon). Linked 241 Admin companion covers staff case review on TestFlight/ASC.",
     trackerPhase: "App Store Connect",
     trackerProgress: 97,
     trackerDetail:
-      "ASC WAITING_FOR_REVIEW on public build 169; admin companion on TestFlight (build 9) as supporting ops tooling.",
+      "ASC WAITING_FOR_REVIEW on public build 169; linked 241 Admin on TestFlight (build 9).",
     lessonsLearned:
       "Mission-critical safety apps need privacy-first auth and clear emergency disclaimers before feature expansion earns trust.",
     orbitPosition: [-0.9, 0.45, -0.35],
+    relatedProjectIds: ["241admin"],
+  },
+  {
+    id: "241admin",
+    name: "241 Admin",
+    category: "Staff Operations Companion for 241 Runners Awareness",
+    synopsis:
+      "241 Admin is the internal operations app for 241 Runners Awareness staff — a secure mobile command center to review missing-person cases, runners, sightings, users, and live operational alerts.",
+    longDescription:
+      "Built for authorized 241 Runners Awareness administrators only, 241 Admin shares the same production API as the public community app. Staff get a dashboard of active cases and urgent actions, runner and case-status tools, sighting verification, user invite/account controls, and optional Face ID unlock for faster secure sign-in.",
+    icon: asset("241admin", "icon.webp"),
+    screenshots: [asset("241admin", "screenshot-01.webp")],
+    screenshotAlts: [
+      "241 Admin dashboard with active cases, sightings, and urgent staff actions",
+    ],
+    technologies: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      ".NET 8",
+      "Azure",
+      "Azure SQL",
+      "Secure storage",
+      "Face ID",
+      "Maps & location",
+    ],
+    status: "Client Project",
+    statusLabel: "Staff Ops Companion",
+    accent: "#B83A2F",
+    liveUrl: "https://241runnersawareness.org",
+    caseStudyUrl: "/projects/241admin/",
+    featured: true,
+    filters: ["mobile", "client"],
+    conceptUI: false,
+    deviceFrame: true,
+    disclaimer:
+      "241 Admin is for authorized 241 Runners Awareness staff only. For emergencies, contact 911 or local law enforcement.",
+    problem:
+      "Staff needed a dedicated, role-gated mobile surface to review cases, verify sightings, and manage users without mixing ops workflows into the public community app.",
+    solution:
+      "241 Admin is a linked companion to 241 Runners Awareness — same backend, admin-only auth, and focused ops screens for case and community management on the go.",
+    features: [
+      "Dashboard with active cases, sightings, and urgent actions",
+      "Manage runners and case status",
+      "Review and verify sighting tips",
+      "User invite and account status controls",
+      "Optional Face ID unlock for secure re-entry",
+      "Role gate — non-admins land on Access Denied",
+    ],
+    architecture:
+      "Standalone Expo/React Native admin client on the shared 241 Runners .NET 8 API and Azure SQL backend, with SecureStore session keys, biometric unlock, and Maps for operational context.",
+    developmentFocus:
+      "iOS 1.0.0 build 9 in App Review / TestFlight after TestFlight black-screen fixes (startup paint + ExpoAsset).",
+    trackerPhase: "App Store Connect",
+    trackerProgress: 94,
+    trackerDetail:
+      "ASC WAITING_FOR_REVIEW on build 9; linked companion to 241 Runners Awareness.",
+    lessonsLearned:
+      "Admin companions need a visible first paint and the same production API as the public app — separate databases create drift and review risk.",
+    orbitPosition: [-1.05, 0.55, -0.15],
+    relatedProjectIds: ["241runners"],
   },
   {
     id: "gridlock",
@@ -499,27 +562,30 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
 ];
 
+/** Alphabetical display order for Platforms / featured projects. */
 export const FEATURED_PROJECT_ORDER = [
-  "shuchu",
-  "questbound",
-  "daypilot",
-  "rigscout",
+  "241admin",
   "241runners",
-  "bookmarked",
   "avryo",
+  "bookmarked",
+  "daypilot",
   "gridlock",
+  "questbound",
+  "rigscout",
+  "shuchu",
 ] as const;
 
-/** Display order for the Currently Building tracker on the homepage. */
+/** Alphabetical display order for Active Focus Areas / Currently Building. */
 export const CURRENTLY_BUILDING_ORDER = [
-  "questbound",
+  "241admin",
   "241runners",
-  "shuchu",
-  "gridlock",
-  "daypilot",
-  "rigscout",
   "avryo",
   "bookmarked",
+  "daypilot",
+  "gridlock",
+  "questbound",
+  "rigscout",
+  "shuchu",
 ] as const;
 
 export const PROJECT_FILTERS: {
@@ -527,11 +593,11 @@ export const PROJECT_FILTERS: {
   label: string;
 }[] = [
   { id: "all", label: "All" },
-  { id: "mobile", label: "Mobile" },
-  { id: "saas", label: "SaaS" },
   { id: "ai", label: "AI" },
   { id: "client", label: "Client" },
+  { id: "mobile", label: "Mobile" },
   { id: "planning", label: "Planning" },
+  { id: "saas", label: "SaaS" },
 ];
 
 export function getFeaturedProjects(): FeaturedProject[] {
@@ -548,6 +614,17 @@ export function getCurrentlyBuildingProjects(): FeaturedProject[] {
 
 export function getProjectById(id: string): FeaturedProject | undefined {
   return FEATURED_PROJECTS.find((p) => p.id === id);
+}
+
+/** Linked companion / sibling projects, sorted alphabetically by name. */
+export function getRelatedProjects(
+  project: Pick<FeaturedProject, "relatedProjectIds">,
+): FeaturedProject[] {
+  if (!project.relatedProjectIds?.length) return [];
+  return project.relatedProjectIds
+    .map((id) => getProjectById(id))
+    .filter((related): related is FeaturedProject => Boolean(related))
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export function getProjectLiveUrlLabel(

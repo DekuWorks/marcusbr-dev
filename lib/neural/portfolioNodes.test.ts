@@ -15,6 +15,7 @@ describe("portfolioNodes", () => {
     expect(nodes.some((n) => n.id === "questbound")).toBe(true);
     expect(nodes.some((n) => n.id === "rigscout")).toBe(true);
     expect(nodes.some((n) => n.id === "241runners")).toBe(true);
+    expect(nodes.some((n) => n.id === "241admin")).toBe(true);
     expect(nodes.every((n) => n.href.length > 0)).toBe(true);
   });
 

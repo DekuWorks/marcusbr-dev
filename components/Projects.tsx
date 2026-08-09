@@ -29,21 +29,22 @@ interface Project {
 
 const projects: Project[] = [
   {
-    name: "DayPilot",
+    name: "241 Admin",
     description:
-      "AI-powered calendar and scheduling platform for individuals, teams, and businesses.",
+      "Internal staff operations app for 241 Runners Awareness — cases, runners, sightings, users, and live alerts.",
     impact:
-      "Architecting an intelligent scheduling SaaS that reduces manual coordination, automates workflows, and helps teams scale operations with AI-driven productivity.",
-    stack: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS"],
-    status: "In Development",
-    link: "https://www.daypilot.co",
+      "Shipping a role-gated Expo companion on the shared .NET 8 / Azure API so authorized staff can review cases and verify sightings without mixing ops into the public app.",
+    stack: ["React Native", "Expo", "TypeScript", ".NET 8", "Azure SQL"],
+    status: "Production / Active Client",
+    link: "https://241runnersawareness.org",
+    caseStudy: "/projects/241admin/",
   },
   {
     name: "241Runners Awareness",
     description:
       "Technology platform helping protect and support missing autistic individuals and their families.",
     impact:
-      "Leading development of a production awareness site (HTML/CSS/JS), React Native community app, and light staff admin on a .NET 8 / Azure stack — with JWT, OAuth, and community-scale case workflows.",
+      "Leading development of a production awareness site (HTML/CSS/JS), React Native community app, and linked 241 Admin companion on a .NET 8 / Azure stack.",
     stack: [
       "HTML",
       "CSS",
@@ -55,6 +56,7 @@ const projects: Project[] = [
     ],
     status: "Production / Active Client",
     link: "https://241runnersawareness.org",
+    caseStudy: "/projects/241runners/",
   },
   {
     name: "Bookmarked",
@@ -67,13 +69,14 @@ const projects: Project[] = [
     link: "https://www.bookmarked.online",
   },
   {
-    name: "SoleVault",
+    name: "DayPilot",
     description:
-      "Custom sneaker box SaaS for scanning shoe boxes, submitting files, and ordering custom replicas.",
+      "AI-powered calendar and scheduling platform for individuals, teams, and businesses.",
     impact:
-      "Designing a mobile-first MVP with scan-to-order workflows, file submission pipelines, and Stripe-powered payments for a specialized e-commerce experience.",
-    stack: ["React Native", "Expo", "Firebase", "Stripe"],
-    status: "Planning / MVP",
+      "Architecting an intelligent scheduling SaaS that reduces manual coordination, automates workflows, and helps teams scale operations with AI-driven productivity.",
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS"],
+    status: "In Development",
+    link: "https://www.daypilot.co",
   },
   {
     name: "DekuWorks",
@@ -84,6 +87,15 @@ const projects: Project[] = [
     stack: ["Full-Stack Development", "AI", "Cloud", "3D Printing"],
     status: "Founder Brand",
     github: "https://github.com/DekuWorks",
+  },
+  {
+    name: "SoleVault",
+    description:
+      "Custom sneaker box SaaS for scanning shoe boxes, submitting files, and ordering custom replicas.",
+    impact:
+      "Designing a mobile-first MVP with scan-to-order workflows, file submission pipelines, and Stripe-powered payments for a specialized e-commerce experience.",
+    stack: ["React Native", "Expo", "Firebase", "Stripe"],
+    status: "Planning / MVP",
   },
 ];
 

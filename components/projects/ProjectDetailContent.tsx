@@ -7,6 +7,7 @@ import { GitHubIcon } from "@/components/icons/SocialIcons";
 import ProjectAppIcon from "@/components/projects/ProjectAppIcon";
 import ProjectScreenshotGallery from "@/components/projects/ProjectScreenshotGallery";
 import ProjectTrackerProgress from "@/components/projects/ProjectTrackerProgress";
+import RelatedProjects from "@/components/projects/RelatedProjects";
 
 interface ProjectDetailContentProps {
   project: FeaturedProject;
@@ -138,6 +139,8 @@ export default function ProjectDetailContent({
             ))}
           </div>
         </DetailSection>
+
+        <RelatedProjects project={project} />
 
         <DetailSection title="Architecture Overview">
           <p>{project.architecture}</p>
