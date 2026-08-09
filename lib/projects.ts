@@ -375,11 +375,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "Static HTML/CSS/JavaScript public site, React Native + Expo community app, and the linked 241 Admin Expo companion on a shared .NET 8 API (Azure + Azure SQL) with secure auth and push notifications.",
     developmentFocus:
-      "Public iOS 1.0.1 build 169 in App Review (ATT removed + opaque icon). Linked 241 Admin companion covers staff case review on TestFlight/ASC.",
+      "Public iOS 1.0.1 build 169 in App Review (ATT removed + opaque icon).",
     trackerPhase: "App Store Connect",
     trackerProgress: 97,
     trackerDetail:
-      "ASC WAITING_FOR_REVIEW on public build 169; linked 241 Admin on TestFlight (build 9).",
+      "ASC WAITING_FOR_REVIEW on public build 169.",
     lessonsLearned:
       "Mission-critical safety apps need privacy-first auth and clear emergency disclaimers before feature expansion earns trust.",
     orbitPosition: [-0.9, 0.45, -0.35],
@@ -414,7 +414,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     accent: "#B83A2F",
     liveUrl: "https://241runnersawareness.org",
     caseStudyUrl: "/projects/241admin/",
-    featured: true,
+    featured: false,
     filters: ["mobile", "client"],
     conceptUI: false,
     deviceFrame: true,
@@ -564,7 +564,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 
 /** Alphabetical display order for Platforms / featured projects. */
 export const FEATURED_PROJECT_ORDER = [
-  "241admin",
   "241runners",
   "avryo",
   "bookmarked",
