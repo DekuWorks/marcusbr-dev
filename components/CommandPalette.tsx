@@ -105,7 +105,12 @@ export default function CommandPalette({
       label: project.name,
       href: `/projects/${project.id}/`,
       group: "Projects",
-      keywords: [project.category, project.statusLabel, ...project.technologies],
+      keywords: [
+        project.category,
+        project.statusLabel,
+        project.studio,
+        ...project.technologies,
+      ].filter((keyword): keyword is string => Boolean(keyword)),
       icon: FolderOpen,
     }));
 

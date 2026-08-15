@@ -26,6 +26,7 @@ const PROJECT_ORBIT: Record<string, [number, number, number]> = {
   bookmarked: [-0.7, 0.65, -0.7],
   daypilot: [0.55, 0.85, -0.75],
   gridlock: [-0.35, -0.75, 0.85],
+  "legend-of-waya": [0.72, 0.15, -0.52],
   questbound: [0.4, 0.95, 0.55],
   rigscout: [0.95, -0.25, 0.7],
   shuchu: [1.15, 0.35, 0.2],

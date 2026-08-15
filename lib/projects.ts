@@ -44,6 +44,10 @@ export type FeaturedProject = {
   lessonsLearned: string;
   disclaimer?: string;
   deviceFrame?: boolean;
+  /** Studio / brand shown on the featured card container. */
+  studio?: string;
+  /** Featured carousel uses the first screenshot full-bleed instead of the app icon. */
+  featuredCover?: boolean;
   /** Optional 3D orbit position [x, y, z] for hero scene nodes. */
   orbitPosition?: [number, number, number];
   /** Sibling / companion products shown as linked projects on the case study. */
@@ -560,6 +564,63 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Shared packages pay off early in a social app — types and UI tokens keep swipe, lobbies, and chat from drifting while the product is still mock-driven.",
     orbitPosition: [0.4, 0.95, 0.55],
   },
+  {
+    id: "legend-of-waya",
+    name: "The Legend of Waya",
+    category: "Cinematic Book and Ecommerce Website",
+    synopsis:
+      "A cinematic book and commerce site for D.C. Wolf's Afro-Indigenous fantasy — identity, healing, and legacy, with preview, shop, and author world-building in one experience.",
+    longDescription:
+      "The Legend of Waya is a premium responsive site for the book: cinematic hero art, character and world pages, artwork gallery, author story, newsletter, and a modular checkout path for paperback, hardcover, and special editions.",
+    icon: asset("legend-of-waya", "icon.webp"),
+    screenshots: [asset("legend-of-waya", "screenshot-01.webp")],
+    screenshotAlts: [
+      "The Legend of Waya cinematic homepage hero with Preview the Book and Buy the Book",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Stripe",
+    ],
+    status: "Active",
+    statusLabel: "DekuWorks · Cinematic Book Site",
+    accent: "#1AB3AB",
+    liveUrl: "https://legendofwaya.com",
+    repositoryUrl: "https://github.com/DekuWorks/legend-of-waya",
+    caseStudyUrl: "/projects/legend-of-waya/",
+    featured: true,
+    featuredCover: true,
+    studio: "DekuWorks",
+    filters: ["saas"],
+    conceptUI: false,
+    problem:
+      "A cinematic book needs a site that carries the world, the author, and a path to buy — without flattening the story into a generic shop template.",
+    solution:
+      "DekuWorks built a dark, art-led React site: hero and gallery from the approved mockup, character/world pages, and commerce hooks that can run Stripe, Shopify, or an external retailer link.",
+    features: [
+      "Cinematic homepage hero with preview and buy paths",
+      "Artwork gallery and world/character pages",
+      "Author story for D.C. Wolf",
+      "Newsletter capture and contact",
+      "Shop grid with modular Stripe / Shopify / external checkout",
+      "Custom domain on GitHub Pages (legendofwaya.com)",
+    ],
+    architecture:
+      "React + TypeScript + Vite on Tailwind, with Framer Motion and React Three Fiber for atmosphere. Supabase for auth, Postgres, storage, and RLS. Checkout is abstracted so Stripe, Shopify, or an external link can swap without rewriting the UI. Hosted on GitHub Pages at legendofwaya.com.",
+    developmentFocus:
+      "Live at legendofwaya.com — gallery and cinematic pages shipping; apex DNS and live commerce credentials still owner-gated.",
+    trackerPhase: "Live",
+    trackerProgress: 88,
+    trackerDetail:
+      "Live at legendofwaya.com — commerce keys and apex DNS still wiring.",
+    lessonsLearned:
+      "Apex DNS and GoDaddy forwarding cannot share the zone — GitHub Pages only stays healthy when the domain answers on GitHub A records, not DPS forwards.",
+    orbitPosition: [0.72, 0.15, -0.52],
+  },
 ];
 
 /** Alphabetical display order for Platforms / featured projects. */
@@ -569,6 +630,7 @@ export const FEATURED_PROJECT_ORDER = [
   "bookmarked",
   "daypilot",
   "gridlock",
+  "legend-of-waya",
   "questbound",
   "rigscout",
   "shuchu",

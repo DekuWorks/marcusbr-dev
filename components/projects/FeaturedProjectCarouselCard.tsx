@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback } from "react";
+import Image from "next/image";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import TiltCard from "@/components/motion/TiltCard";
 import CursorSpotlight from "@/components/liquid/CursorSpotlight";
@@ -69,18 +70,34 @@ export default function FeaturedProjectCarouselCard({
         className="group/screenshot relative block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-inset"
         aria-label={`View ${project.name} project details`}
       >
-        <div className="project-concept-icon-slot project-open-vt relative aspect-[16/10] w-full">
-          <ProjectConceptIconDisplay
-            icon={project.icon}
-            alt={`${project.name} app icon`}
-            size="hero"
-            priority={priority}
-          />
+        <div className="project-concept-icon-slot project-open-vt relative aspect-[16/10] w-full overflow-hidden">
+          {project.featuredCover && project.screenshots[0] ? (
+            <Image
+              src={project.screenshots[0]}
+              alt={project.screenshotAlts[0] ?? `${project.name} preview`}
+              fill
+              className="object-cover"
+              sizes="(max-width: 640px) 85vw, 400px"
+              priority={priority}
+            />
+          ) : (
+            <ProjectConceptIconDisplay
+              icon={project.icon}
+              alt={`${project.name} app icon`}
+              size="hero"
+              priority={priority}
+            />
+          )}
         </div>
       </ProjectTransitionLink>
 
       <div className="flex flex-1 flex-col p-5 max-md:items-center max-md:text-center">
         <div className="min-w-0 max-md:w-full">
+          {project.studio && (
+            <p className="mb-1 text-[11px] font-semibold tracking-[0.18em] text-jade uppercase">
+              {project.studio}
+            </p>
+          )}
           <h3 className="text-lg font-bold text-cream">{project.name}</h3>
           <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-muted sm:line-clamp-2">
             {project.synopsis}
