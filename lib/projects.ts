@@ -102,11 +102,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "Native SwiftUI client (local-first SwiftData) with Supabase for auth, PostgreSQL, RLS, Edge Functions, and StoreKit subscriptions.",
     developmentFocus:
-      "Shuchu Focus 1.0 (build 5) is WAITING_FOR_REVIEW after the Guideline 2.5.1 Screen Time strip; Family Controls entitlement still pending for a later Focus Protection release.",
-    trackerPhase: "App Store Connect",
+      "Not on the App Store. The last public binary was Shuchu Focus 1.0 build 5, after Screen Time APIs were removed for Guideline 2.5.1.",
+    trackerPhase: "Pre-release",
     trackerProgress: 90,
     trackerDetail:
-      "ASC WAITING_FOR_REVIEW on Shuchu Focus 1.0 (build 5) — Screen Time APIs removed.",
+      "Not listed — Family Controls stays a later Focus Protection release.",
     lessonsLearned:
       "App Store review forces hard product trade-offs — Focus Protection as Unavailable beats blocking the whole 1.0 submission.",
   },
@@ -117,7 +117,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     synopsis:
       "DayPilot is an AI-powered calendar and scheduling platform for individuals, teams, and businesses.",
     longDescription:
-      "DayPilot combines intelligent scheduling, automated workflows, and AI-driven productivity tools to help individuals, teams, and businesses reduce manual coordination and scale operations.",
+      "DayPilot combines intelligent scheduling, automated workflows, and AI-driven productivity tools to help individuals, teams, and businesses reduce manual coordination and scale operations. DayPilot Daily 1.0.1 is on the App Store.",
     icon: asset("daypilot", "icon.webp"),
     screenshots: [asset("daypilot", "screenshot-01.webp")],
     screenshotAlts: [
@@ -131,7 +131,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Flutter",
       "Tailwind CSS",
     ],
-    status: "In Development",
+    status: "Active",
     statusLabel: "AI Scheduling SaaS",
     accent: "#818CF8",
     liveUrl: "https://www.daypilot.co",
@@ -144,23 +144,23 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     solution:
       "DayPilot uses AI to automate scheduling workflows, surface optimal meeting times, and unify calendars for individuals, teams, and businesses in one platform.",
     features: [
-      "Unified calendar dashboard for individuals and teams",
-      "AI-assisted scheduling and availability matching",
-      "Automated meeting coordination and reminders",
-      "Team and business scheduling workflows",
-      "Integration-ready architecture with Supabase backend",
-      "Responsive web experience built with Next.js",
+      "One calendar for native events, Google Calendar, and booking links",
+      "Sign in with Google, Apple, or email",
+      "Month, week, and day views plus a Today dashboard",
+      "Tasks, Insights, Booking, and Founder Hub",
+      "AI schedule help through Pilot Brief",
+      "App Store subscriptions and Stripe on the web",
     ],
     architecture:
-      "Next.js web + Flutter iOS clients on Supabase Auth/Postgres/RLS, with Edge Functions for Pilot Brief AI and trusted server workflows.",
+      "Next.js 16 web and Flutter iOS on Supabase Auth. A NestJS and Prisma API stores calendar events. Pilot Brief runs as a Supabase Edge Function. Billing is Stripe on the web and App Store subscriptions on iOS.",
     developmentFocus:
-      "Live beta at daypilot.co — Nest→Supabase cutover continuing, Google OAuth credentials pending, Flutter iOS at 1.0.0+8 with EventKit integration.",
-    trackerPhase: "In Development",
-    trackerProgress: 82,
+      "DayPilot Daily 1.0.1 is on the App Store. iOS 1.0.2 build 22 is ready for review with the Today, Calendar, Booking, and Insights redesign.",
+    trackerPhase: "App Store",
+    trackerProgress: 94,
     trackerDetail:
-      "Live beta — Supabase web advancing; Flutter iOS build 8 / EventKit in flight.",
+      "1.0.1 shipped 12 Oct 2026 — Google sign-in and calendar sync are live.",
     lessonsLearned:
-      "A live beta surfaces real scheduling friction fast — users need instant availability clarity before AI suggestions add value.",
+      "A single daily view and Google sign-in made 1.0.1 reviewable before the rest of the Nest cutover was finished.",
   },
   {
     id: "rigscout",
@@ -260,15 +260,17 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Event discovery and RSVPs",
       "Real-time reader messaging",
       "Author and affiliate link integration",
+      "Reading Room with a goal, shelf previews, and Challenges",
+      "Feed tagging, moods, streaks, and a quote vault",
     ],
     architecture:
       "React + TypeScript SPA with Supabase backend, PostgreSQL for relational data, and real-time channels for chat and community updates.",
     developmentFocus:
-      "Production at bookmarked.online — Book Club hub, share/deep links, and bookshelf UX shipping; Stripe web + iOS IAP verification still polishing.",
+      "Reading Room, feed sync, streaks, and the quote vault are live at bookmarked.online. Stripe and iOS receipt checks are still being polished.",
     trackerPhase: "Live in Production",
     trackerProgress: 100,
     trackerDetail:
-      "Production web + iOS — community hub and share flows live; premium polish ongoing.",
+      "Reading Room and social feed live — premium billing still polishing.",
     lessonsLearned:
       "A live client platform proves community features drive retention — readers stay when they connect around shared stories.",
   },
@@ -379,11 +381,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "Static HTML/CSS/JavaScript public site, React Native + Expo community app, and the linked 241 Admin Expo companion on a shared .NET 8 API (Azure + Azure SQL) with secure auth and push notifications.",
     developmentFocus:
-      "Public iOS 1.0.1 build 169 in App Review (ATT removed + opaque icon).",
-    trackerPhase: "App Store Connect",
-    trackerProgress: 97,
+      "The awareness site is live. iOS 1.0.1 build 169 is not on the App Store after the August review submission.",
+    trackerPhase: "Public site live",
+    trackerProgress: 92,
     trackerDetail:
-      "ASC WAITING_FOR_REVIEW on public build 169.",
+      "241runnersawareness.org is live — iOS build 169 is not listed.",
     lessonsLearned:
       "Mission-critical safety apps need privacy-first auth and clear emergency disclaimers before feature expansion earns trust.",
     orbitPosition: [-0.9, 0.45, -0.35],
@@ -439,11 +441,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "Standalone Expo/React Native admin client on the shared 241 Runners .NET 8 API and Azure SQL backend, with SecureStore session keys, biometric unlock, and Maps for operational context.",
     developmentFocus:
-      "iOS 1.0.0 build 9 in App Review / TestFlight after TestFlight black-screen fixes (startup paint + ExpoAsset).",
-    trackerPhase: "App Store Connect",
-    trackerProgress: 94,
+      "iOS 1.0.0 build 9 is not on the App Store. Staff ops still share the public app's production API.",
+    trackerPhase: "Not listed",
+    trackerProgress: 90,
     trackerDetail:
-      "ASC WAITING_FOR_REVIEW on build 9; linked companion to 241 Runners Awareness.",
+      "Build 9 is not listed. Linked companion to 241 Runners Awareness.",
     lessonsLearned:
       "Admin companions need a visible first paint and the same production API as the public app — separate databases create drift and review risk.",
     orbitPosition: [-1.05, 0.55, -0.15],
@@ -502,11 +504,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "React Native + Expo with Supabase backend, encrypted local storage for sensitive fields, and biometric gate for app access.",
     developmentFocus:
-      "Live on the App Store as GRIDLOCK Inventory 1.0 — maintenance focused on auth/session reliability and post-launch polish.",
+      "Live on the App Store as GRIDLOCK Inventory 1.0 since 2 August 2026. Maintenance is auth and session reliability.",
     trackerPhase: "Live / Maintenance",
     trackerProgress: 100,
     trackerDetail:
-      "App Store live (1.0) — sign-in persistence and stability polish ongoing.",
+      "App Store 1.0 — sign-in persistence and stability polish ongoing.",
     lessonsLearned:
       "Privacy-first inventory needs encrypted serials and sanitized shares before any social or billing surface ships.",
   },
@@ -612,14 +614,113 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     architecture:
       "React + TypeScript + Vite on Tailwind, with Framer Motion and React Three Fiber for atmosphere. Supabase for auth, Postgres, storage, and RLS. Checkout is abstracted so Stripe, Shopify, or an external link can swap without rewriting the UI. Hosted on GitHub Pages at legendofwaya.com.",
     developmentFocus:
-      "Live at legendofwaya.com — gallery and cinematic pages shipping; apex DNS and live commerce credentials still owner-gated.",
+      "Live at legendofwaya.com on the apex domain. Gallery and the buy path are in the build; payment keys are still the gate.",
     trackerPhase: "Live",
-    trackerProgress: 88,
+    trackerProgress: 92,
     trackerDetail:
-      "Live at legendofwaya.com — commerce keys and apex DNS still wiring.",
+      "Apex domain is live — checkout keys are still wiring.",
     lessonsLearned:
       "Apex DNS and GoDaddy forwarding cannot share the zone — GitHub Pages only stays healthy when the domain answers on GitHub A records, not DPS forwards.",
     orbitPosition: [0.72, 0.15, -0.52],
+  },
+  {
+    id: "nexgrail",
+    name: "NexGrail",
+    category: "Trading-Card Collection Tracker for iPhone",
+    synopsis:
+      "NexGrail is an iPhone app for tracking a Pokémon trading-card collection — vault, binders, want lists, trade lists, and price alerts.",
+    longDescription:
+      "Signed-in collectors keep cards, binders, lists, and price alerts on their account. A guest share page can publish a show without an account. The app does not use ads or cross-app tracking.",
+    icon: asset("nexgrail", "icon.webp"),
+    screenshots: [asset("nexgrail", "screenshot-01.webp")],
+    screenshotAlts: [
+      "NexGrail mark. App screenshots are not public yet.",
+    ],
+    technologies: ["iOS", "Apple Push Notifications"],
+    status: "In Development",
+    statusLabel: "Card Collection Tracker",
+    accent: "#C9A15B",
+    liveUrl: "https://dekuworks.github.io/nexgrail-privacy/",
+    repositoryUrl: "https://github.com/DekuWorks/nexgrail-privacy",
+    caseStudyUrl: "/projects/nexgrail/",
+    featured: true,
+    filters: ["mobile"],
+    conceptUI: false,
+    problem:
+      "Collectors split their vault, want lists, and show lists across notes, spreadsheets, and shop tabs.",
+    solution:
+      "NexGrail keeps the collection, binders, trade lists, and price alerts on one account, with a guest page for a show.",
+    features: [
+      "Vault, binders, want lists, and trade lists",
+      "Price alerts for cards the collector is watching",
+      "Optional email account, or a guest share page for a show",
+      "Apple push for alerts the user asked for, such as a show opening",
+      "No ads and no cross-app tracking",
+    ],
+    architecture:
+      "Native iPhone client with optional email accounts and Apple push. Public privacy and support pages ship from the nexgrail-privacy repo. The app source is not in that repo.",
+    developmentFocus:
+      "Privacy and support pages are public. NexGrail is not on the App Store yet.",
+    trackerPhase: "Pre-release",
+    trackerProgress: 60,
+    trackerDetail:
+      "Legal pages live since 12 Oct 2026 — no App Store listing yet.",
+    lessonsLearned:
+      "A public privacy page has to match the actual vault and share flows before review, not after.",
+    orbitPosition: [1.05, -0.85, 0.15],
+    relatedProjectIds: ["pull-syndicate"],
+  },
+  {
+    id: "pull-syndicate",
+    name: "Pull Syndicate",
+    category: "Collectibles Brand and Community Site",
+    synopsis:
+      "Pull Syndicate is the collectibles brand at pullsyn.co — cards, LEGO, and community, with commerce still behind the brand site.",
+    longDescription:
+      "Phase 1 is a public brand site: homepage, about, community, events, and contact. Shop chrome is hidden. Stripe checkout, accounts, and admin are later phases. A future collection app stays a separate brand.",
+    icon: asset("pull-syndicate", "icon.webp"),
+    screenshots: [asset("pull-syndicate", "screenshot-01.webp")],
+    screenshotAlts: ["Pull Syndicate metal mark on a black field"],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+    ],
+    status: "Active",
+    statusLabel: "Collectibles Brand",
+    accent: "#D4AF37",
+    liveUrl: "https://pullsyn.co",
+    repositoryUrl: "https://github.com/DekuWorks/pull-syndicate",
+    caseStudyUrl: "/projects/pull-syndicate/",
+    featured: true,
+    filters: ["saas"],
+    conceptUI: false,
+    studio: "DekuWorks",
+    problem:
+      "A collectibles brand needs a fast public home before a cart, or the shop launches with nowhere for people to land.",
+    solution:
+      "Pull Syndicate shipped the brand site first: Collect, Build, Belong, with events and contact. Checkout stays Phase 2.",
+    features: [
+      "Public brand site at pullsyn.co",
+      "About, community, events, and contact",
+      "Official metal PS mark and design system",
+      "Supabase-ready events and contact, with a local fallback",
+      "Shop, cart, and Stripe held for Phase 2",
+    ],
+    architecture:
+      "React 19, TypeScript, and Vite on Tailwind, deployed to GitHub Pages. Supabase is wired for events and contact. Stripe and server-priced checkout are Phase 2.",
+    developmentFocus:
+      "Brand site is live at pullsyn.co. Shop chrome is hidden and Stripe checkout is Phase 2.",
+    trackerPhase: "Live brand site",
+    trackerProgress: 55,
+    trackerDetail:
+      "Phase 1 shipped 21 Sep 2026 — commerce and accounts are next.",
+    lessonsLearned:
+      "Hiding the shop until prices are server-authoritative is cleaner than a cart that cannot charge.",
+    orbitPosition: [-0.15, 0.35, -0.95],
+    relatedProjectIds: ["nexgrail"],
   },
 ];
 
@@ -631,6 +732,8 @@ export const FEATURED_PROJECT_ORDER = [
   "daypilot",
   "gridlock",
   "legend-of-waya",
+  "nexgrail",
+  "pull-syndicate",
   "questbound",
   "rigscout",
   "shuchu",
@@ -643,6 +746,8 @@ export const CURRENTLY_BUILDING_ORDER = [
   "bookmarked",
   "daypilot",
   "gridlock",
+  "nexgrail",
+  "pull-syndicate",
   "questbound",
   "rigscout",
   "shuchu",

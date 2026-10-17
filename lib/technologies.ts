@@ -1,7 +1,7 @@
 export const stats = [
   { icon: "Code2", value: "8+", label: "Years Coding" },
   { icon: "FolderKanban", value: "15+", label: "Projects Built" },
-  { icon: "Rocket", value: "6", label: "Platforms Launched" },
+  { icon: "Rocket", value: "7", label: "Platforms Launched" },
   { icon: "Brain", value: "100%", label: "Passion & Drive" },
 ] as const;
 

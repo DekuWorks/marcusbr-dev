@@ -9,7 +9,7 @@ The site keeps the **jade green palette** (`#3EB489`, `#4ADE9A`, jade borders/gl
 
 **Upgrade:** Marcus OS — 3D Portfolio (motion-first pivot)  
 **Started:** July 29, 2026  
-**Last updated:** August 9, 2026 (project progress sync + 241 Runners Awareness tags)
+**Last updated:** October 17, 2026 (app and platform progress sync)
 
 ---
 
@@ -115,6 +115,7 @@ The site keeps the **jade green palette** (`#3EB489`, `#4ADE9A`, jade borders/gl
 
 ### Completed
 
+- [x] October 17, 2026 — Synced progress from public repos and the App Store. DayPilot Daily 1.0.1 is live (1.0.2 build 22 queued). Bookmarked Reading Room and feed are in production. 241 iOS build 169 and Shuchu Focus build 5 are not listed. Legend of Waya apex domain resolves. Added Pull Syndicate (pullsyn.co) and NexGrail.
 - [x] August 9, 2026 — Synced Active Builds / featured project progress from live repos; Questbound live on marcusbr.dev; 241 Runners Awareness stack tags include HTML/CSS/JavaScript (website)
 - [x] August 9, 2026 — Alphabetical Platforms + Focus Areas; added linked 241 Admin project (icon, dashboard screenshot, synopsis) with bidirectional case-study links
 - [x] Phase 1 — Full codebase audit (`docs/3d-portfolio-audit.md`)
@@ -162,7 +163,7 @@ The site keeps the **jade green palette** (`#3EB489`, `#4ADE9A`, jade borders/gl
 - **ForgeOne phases 17–21, scroll-driven 3D (22–24), full E2E/Playwright suite** — intentionally deferred.
 - **Analytics** — set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` in production env to enable; no secrets in repo.
 - **Fonts** — `next/font` self-hosts Geist; no Google Fonts CDN preconnect required.
-- **Featured / focus order:** alphabetical by name — 241 Admin, 241 Runners Awareness, Avryo, Bookmarked, DayPilot, Gridlock, Questbound, RigScout, Shuchu.
+- **Featured / focus order:** alphabetical by name — 241 Admin, 241 Runners Awareness, Avryo, Bookmarked, DayPilot, Gridlock, Legend of Waya, NexGrail, Pull Syndicate, Questbound, RigScout, Shuchu. 241 Admin stays off the homepage carousels.
 - **241 Admin** is a linked companion project to 241 Runners Awareness (shared API; related-project strip on both case studies).
 - **11 orphaned components** exist (e.g. `ApexBanner`, `Contact`) — reuse patterns, don't delete yet.
 - Shuchu marketing pages (`/shuchu/*`) use a separate light theme — out of scope for Marcus OS hero.
