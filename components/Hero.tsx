@@ -100,8 +100,8 @@ export default function Hero() {
               <ReadableCopy className="mx-auto mt-5 text-base leading-relaxed text-muted lg:mx-0">
                 <p>
                   I design and ship SaaS platforms, mobile apps, secure APIs, and
-                  AI-assisted products. Public work stays grounded in verified
-                  projects, employment, and planned initiatives through 2032.
+                  AI-assisted products. My STEM engineering roadmap explores robotics,
+                  electronics, embedded systems, and hardware research through 2032.
                 </p>
               </ReadableCopy>
             </motion.div>
@@ -168,7 +168,7 @@ export default function Hero() {
                 <div className="hero-portrait-frame relative flex h-full items-center justify-center overflow-hidden rounded-2xl">
                   <Image
                     src="/marcus-brown.webp"
-                    alt="Marcus Brown — Senior Full-Stack Developer & AI Engineer"
+                    alt={`${SITE.name} — ${SITE.title}`}
                     width={576}
                     height={1024}
                     sizes="(max-width: 1024px) 72vw, 420px"
@@ -178,7 +178,7 @@ export default function Hero() {
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/95 to-transparent p-4 pt-16">
                     <div className="rounded-xl border border-jade-border bg-card/90 p-3">
                       <p className="text-sm font-semibold text-cream">
-                        Marcus Brown
+                        {SITE.name}
                       </p>
                       <p className="mt-1 text-xs text-muted">{SITE.location}</p>
                     </div>
