@@ -51,8 +51,8 @@ export default function AboutStatsTech() {
             </h2>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
               <p>
-                I&apos;m Marcus Brown, a Senior Full Stack Developer and AI
-                Engineer based in {SITE.location}, with 8+ years of experience
+                I&apos;m {SITE.name}, a Senior Full Stack Developer, AI Engineer,
+                and STEM Engineer based in {SITE.location}, with 8+ years of software development experience
                 building SaaS platforms, cross-platform mobile applications,
                 cloud-native systems, and AI-assisted product experiences.
               </p>
@@ -62,6 +62,11 @@ export default function AboutStatsTech() {
                 the full SDLC — from architecture and development to deployment
                 — for SaaS products, client platforms, and mission-driven
                 technology solutions.
+              </p>
+              <p>
+                My STEM engineering roadmap extends into electronics, robotics,
+                embedded systems, and hardware prototyping, with future research
+                clearly distinguished from shipped software.
               </p>
             </div>
             <Button
