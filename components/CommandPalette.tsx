@@ -31,7 +31,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { getFeaturedProjects } from "@/lib/projects";
+import { getPortfolioProjects } from "@/lib/projects";
 import { ACTION_COMMANDS, PAGE_SECTIONS } from "@/lib/navigation";
 import { scrollToSection } from "@/lib/scrollToSection";
 import { useMotionEnabled } from "@/hooks/useEffectsPreference";
@@ -56,6 +56,7 @@ const SECTION_ICONS: Record<string, LucideIcon> = {
   skills: Wrench,
   experience: Briefcase,
   contact: MessageSquare,
+  "future-plans": FolderOpen,
 };
 
 const GROUP_ORDER: CommandGroup[] = ["Navigate", "Actions", "Projects"];
@@ -97,10 +98,15 @@ export default function CommandPalette({
       download: "download" in action ? action.download : undefined,
       group: "Actions",
       keywords: [...action.keywords],
-      icon: action.id === "resume" ? Download : Mail,
+      icon:
+        action.id === "resume"
+          ? Download
+          : action.id === "email"
+            ? Mail
+            : FolderOpen,
     }));
 
-    const projects: CommandItem[] = getFeaturedProjects().map((project) => ({
+    const projects: CommandItem[] = getPortfolioProjects().map((project) => ({
       id: `project-${project.id}`,
       label: project.name,
       href: `/projects/${project.id}/`,
@@ -143,11 +149,18 @@ export default function CommandPalette({
     (command: CommandItem) => {
       close();
 
-      if (command.href.startsWith("#")) {
-        emitSectionFromHref(command.href);
-        scrollToSection(command.href, motionEnabled);
-        window.history.pushState(null, "", command.href);
-        const target = document.querySelector(command.href);
+      const hashIndex = command.href.indexOf("#");
+      if (hashIndex >= 0) {
+        const hash = command.href.slice(hashIndex);
+        const onHome = window.location.pathname === "/";
+        if (!onHome) {
+          router.push(`/${hash}`);
+          return;
+        }
+        emitSectionFromHref(hash);
+        scrollToSection(hash, motionEnabled);
+        window.history.pushState(null, "", hash);
+        const target = document.querySelector(hash);
         if (target instanceof HTMLElement) {
           target.focus({ preventScroll: true });
         }

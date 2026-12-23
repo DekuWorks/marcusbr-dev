@@ -9,6 +9,7 @@
     "lint": "eslint components lib app hooks --ignore-pattern 'components/neural/**'",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "liquid:assets": "node scripts/process-liquid-metal-assets.mjs",
     "liquid:assets:generate": "node scripts/process-liquid-metal-assets.mjs --generate",
     "neural:assets": "node scripts/process-neural-assets.mjs",
@@ -26,6 +27,8 @@
     "three": "^0.185.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

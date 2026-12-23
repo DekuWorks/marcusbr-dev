@@ -1,0 +1,12 @@
+---
+description: Accessibility expectations for MarcusBR.dev.
+alwaysApply: true
+---
+
+# Accessibility
+
+- Target WCAG 2.2 AA.
+- Keep the skip link, visible focus, keyboard menus, and labelled controls.
+- Status must not rely on colour alone.
+- Honour `prefers-reduced-motion`. Provide a non-WebGL fallback.
+- Progress indicators need an accessible name and a text status, not a percentage alone.

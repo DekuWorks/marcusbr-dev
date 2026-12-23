@@ -5,6 +5,8 @@
 
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Briefcase,
   FolderKanban,
@@ -19,15 +21,17 @@ import { SITE } from "@/lib/site";
 
 /** Mockup destinations only — Journey maps to existing #experience. */
 const sectionLinks = [
-  { href: "#home", label: "Home", icon: Home },
-  { href: "#about", label: "About", icon: UserRound },
-  { href: "#projects", label: "Projects", icon: FolderKanban },
-  { href: "#experience", label: "Journey", icon: Briefcase },
-  { href: "#contact", label: "Contact", icon: Mail },
+  { href: "/#home", hash: "#home", label: "Home", icon: Home },
+  { href: "/#about", hash: "#about", label: "About", icon: UserRound },
+  { href: "/#projects", hash: "#projects", label: "Projects", icon: FolderKanban },
+  { href: "/#experience", hash: "#experience", label: "Experience", icon: Briefcase },
+  { href: "/#contact", hash: "#contact", label: "Contact", icon: Mail },
 ] as const;
 
 export default function CommandSideRail() {
   const { motionEnabled } = useMotionEnabled();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   return (
     <aside
@@ -39,19 +43,20 @@ export default function CommandSideRail() {
           <ul className="flex flex-col items-center gap-1.5">
             {sectionLinks.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
+                <Link
+                  href={isHome ? link.hash : link.href}
                   title={link.label}
                   aria-label={link.label}
                   onClick={(event) => {
+                    if (!isHome) return;
                     event.preventDefault();
-                    scrollToSection(link.href, motionEnabled);
-                    window.history.pushState(null, "", link.href);
+                    scrollToSection(link.hash, motionEnabled);
+                    window.history.pushState(null, "", link.hash);
                   }}
                   className="command-side-rail__link flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-muted transition-colors hover:border-jade/35 hover:bg-jade/10 hover:text-jade-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade"
                 >
                   <link.icon className="h-4 w-4" aria-hidden />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

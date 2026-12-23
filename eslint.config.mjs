@@ -22,6 +22,10 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Legacy neural-interface experiment — removed from page UI; keep sources offline.
     "components/neural/**",
+    "e2e/**",
+    "playwright.config.ts",
+    "playwright-report/**",
+    "test-results/**",
   ]),
 ]);
 

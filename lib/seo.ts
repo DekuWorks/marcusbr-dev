@@ -72,10 +72,65 @@ export function buildWebSiteJsonLd() {
   };
 }
 
+export function buildOrganizationJsonLd() {
+  return {
+    "@type": "Organization",
+    "@id": `${getSiteUrl()}/#organization`,
+    name: "DekuWorks LLC",
+    url: getSiteUrl(),
+    founder: { "@id": `${getSiteUrl()}/#person` },
+    email: SITE.email,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Spartanburg",
+      addressRegion: "SC",
+      addressCountry: "US",
+    },
+  };
+}
+
 export function buildRootJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@graph": [buildPersonJsonLd(), buildWebSiteJsonLd()],
+    "@graph": [
+      buildPersonJsonLd(),
+      buildOrganizationJsonLd(),
+      buildWebSiteJsonLd(),
+    ],
+  };
+}
+
+export function buildBreadcrumbJsonLd(
+  items: { name: string; path: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: toAbsoluteUrl(item.path),
+    })),
+  };
+}
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}) {
+  const url = path === "/" ? getSiteUrl() : toAbsoluteUrl(path);
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: buildDefaultOpenGraph(title, description, url),
+    twitter: buildDefaultTwitter(title, description),
   };
 }
 

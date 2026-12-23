@@ -25,6 +25,8 @@ const config: Config = {
           dark: "#8B6914",
           pale: "#F4E4BC",
         },
+        "gold-border": "rgba(201, 162, 39, 0.28)",
+        "focus-ring": "#4ADE9A",
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],

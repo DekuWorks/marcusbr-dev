@@ -1,33 +1,24 @@
 /**
- * @fileoverview Home page — section composition and dynamic imports.
- *
- * Above-fold: Hero, CurrentlyBuilding. Below-fold sections are dynamically
- * imported with skeleton loaders to reduce initial JS bundle.
- * Atmosphere lives in `(site)/layout.tsx` (shared with project deep links).
+ * @fileoverview Home page — Public V2 section composition.
  */
 
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import Navbar from "@/components/Navbar";
-import SkipLink from "@/components/SkipLink";
+import SiteChrome from "@/components/layout/SiteChrome";
 import Hero from "@/components/Hero";
-import CommandSideRail from "@/components/cinematic/CommandSideRail";
-import { SITE } from "@/lib/site";
-import { SITE_DESCRIPTION, buildDefaultOpenGraph, buildDefaultTwitter } from "@/lib/seo";
-import SectionReveal from "@/components/cinematic/SectionReveal";
-import CurrentlyBuilding from "@/components/CurrentlyBuilding";
+import VerifiedMetrics from "@/components/home/VerifiedMetrics";
+import EcosystemCards from "@/components/home/EcosystemCards";
+import ProductPortfolioGrid from "@/components/home/ProductPortfolioGrid";
+import FuturePlansPreview from "@/components/home/FuturePlansPreview";
 import AboutStatsTech from "@/components/sections/AboutStatsTech";
+import Education from "@/components/Education";
 import CTABar from "@/components/CTABar";
-import Footer from "@/components/Footer";
+import SectionReveal from "@/components/cinematic/SectionReveal";
 import SectionErrorBoundary from "@/components/SectionErrorBoundary";
-import FeaturedProjectsSkeleton from "@/components/skeletons/FeaturedProjectsSkeleton";
 import TechnologySystemSkeleton from "@/components/skeletons/TechnologySystemSkeleton";
 import ExperienceSkeleton from "@/components/skeletons/ExperienceSkeleton";
+import { SITE_DESCRIPTION, buildPageMetadata } from "@/lib/seo";
 
-const FeaturedProjects = dynamic(
-  () => import("@/components/sections/FeaturedProjects"),
-  { loading: () => <FeaturedProjectsSkeleton /> },
-);
 const TechnologySystem = dynamic(
   () => import("@/components/sections/TechnologySystem"),
   { loading: () => <TechnologySystemSkeleton /> },
@@ -35,30 +26,17 @@ const TechnologySystem = dynamic(
 const Experience = dynamic(() => import("@/components/Experience"), {
   loading: () => <ExperienceSkeleton />,
 });
+const VisionTimeline = dynamic(() => import("@/components/home/VisionTimeline"));
 
-export const metadata: Metadata = {
-  title: "Marcus Brown | Senior Full Stack Developer & AI Engineer",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Engineering the Future",
   description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: SITE.url,
-  },
-  openGraph: buildDefaultOpenGraph(
-    "Marcus Brown | Senior Full Stack Developer & AI Engineer",
-    SITE_DESCRIPTION,
-    SITE.url,
-  ),
-  twitter: buildDefaultTwitter(
-    "Marcus Brown | Senior Full Stack Developer & AI Engineer",
-    SITE_DESCRIPTION,
-  ),
-};
+  path: "/",
+});
 
 export default function Home() {
   return (
-    <>
-      <SkipLink />
-      <Navbar />
-      <CommandSideRail />
+    <SiteChrome>
       <main
         id="main-content"
         tabIndex={-1}
@@ -66,31 +44,42 @@ export default function Home() {
       >
         <Hero />
         <SectionReveal delay={0.02}>
-          <CurrentlyBuilding />
+          <VerifiedMetrics />
+        </SectionReveal>
+        <SectionReveal delay={0.03}>
+          <AboutStatsTech />
         </SectionReveal>
         <SectionReveal delay={0.04}>
-          <SectionErrorBoundary sectionLabel="Featured Projects">
-            <FeaturedProjects />
+          <EcosystemCards />
+        </SectionReveal>
+        <SectionReveal delay={0.05}>
+          <SectionErrorBoundary sectionLabel="Product portfolio">
+            <ProductPortfolioGrid />
           </SectionErrorBoundary>
         </SectionReveal>
         <SectionReveal delay={0.06}>
-          <AboutStatsTech />
+          <FuturePlansPreview />
+        </SectionReveal>
+        <SectionReveal delay={0.07}>
+          <VisionTimeline />
         </SectionReveal>
         <SectionReveal delay={0.08}>
-          <SectionErrorBoundary sectionLabel="Technology Stack">
-            <TechnologySystem />
-          </SectionErrorBoundary>
-        </SectionReveal>
-        <SectionReveal delay={0.1}>
           <SectionErrorBoundary sectionLabel="Experience">
             <Experience />
+          </SectionErrorBoundary>
+        </SectionReveal>
+        <SectionReveal delay={0.09}>
+          <Education />
+        </SectionReveal>
+        <SectionReveal delay={0.1}>
+          <SectionErrorBoundary sectionLabel="Technology Stack">
+            <TechnologySystem />
           </SectionErrorBoundary>
         </SectionReveal>
         <SectionReveal delay={0.12}>
           <CTABar />
         </SectionReveal>
       </main>
-      <Footer />
-    </>
+    </SiteChrome>
   );
 }

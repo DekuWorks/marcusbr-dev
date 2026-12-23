@@ -35,12 +35,30 @@ export default function ProjectDetailContent({
 }: ProjectDetailContentProps) {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
+        <ol className="flex flex-wrap items-center gap-2">
+          <li>
+            <Link href="/" className="hover:text-jade-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade rounded-sm">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden>/</li>
+          <li>
+            <Link href="/portfolio/" className="hover:text-jade-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade rounded-sm">
+              Portfolio
+            </Link>
+          </li>
+          <li aria-hidden>/</li>
+          <li className="text-cream">{project.name}</li>
+        </ol>
+      </nav>
+
       <Link
-        href="/#projects"
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-jade-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        href="/portfolio/"
+        className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-jade-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to Featured Products
+        Back to portfolio
       </Link>
 
       <header className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
@@ -181,7 +199,7 @@ export default function ProjectDetailContent({
           <Button href={`mailto:${SITE.email}`} variant="primary">
             Contact Marcus
           </Button>
-          <Button href="/#projects" variant="secondary">
+          <Button href="/portfolio/" variant="secondary">
             View All Products
           </Button>
         </div>

@@ -1,0 +1,12 @@
+---
+description: Testing rules for MarcusBR.dev.
+alwaysApply: true
+---
+
+# Testing
+
+- Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` after meaningful edits.
+- Vitest covers registries, retired IDs, search/filter, and SEO helpers.
+- Playwright covers navigation, filters, retired URLs, and axe checks when installed.
+- Do not weaken or delete tests to get a green result.
+- Record measured Lighthouse scores. Do not invent passing numbers.

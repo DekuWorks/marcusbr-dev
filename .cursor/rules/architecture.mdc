@@ -1,0 +1,12 @@
+---
+description: MarcusBR.dev architecture constraints for the static portfolio.
+alwaysApply: true
+---
+
+# Architecture
+
+- Keep Next.js App Router static export. No server actions, cookies, rewrites, or request-time APIs.
+- Public data lives in typed `lib/` modules. UI reads those modules.
+- New routes must work with `trailingSlash: true` and GitHub Pages.
+- Preserve the cinematic background, reduced-motion path, and command palette unless a change requires otherwise.
+- Command Center is a public gate only in this slice. No private records in `out/`.
