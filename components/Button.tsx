@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "ghost" | "gold";
 
 interface ButtonProps {
   children: ReactNode;
@@ -16,6 +16,7 @@ interface ButtonProps {
   download?: boolean | string;
   className?: string;
   type?: "button" | "submit";
+  "aria-label"?: string;
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
@@ -25,6 +26,8 @@ const variantStyles: Record<ButtonVariant, string> = {
     "glass-card text-cream hover:border-jade/40 hover:shadow-glow-sm hover:bg-card/80",
   ghost:
     "text-muted hover:text-cream hover:bg-white/5 border border-transparent",
+  gold:
+    "border border-gold/50 bg-gold/15 text-gold-light hover:border-gold hover:bg-gold/25 shadow-glow-gold",
 };
 
 function useRipple(variant: ButtonVariant) {
@@ -55,6 +58,7 @@ export default function Button({
   download,
   className = "",
   type = "button",
+  "aria-label": ariaLabel,
 }: ButtonProps) {
   const { ripples, createRipple } = useRipple(variant);
   const baseStyles =
@@ -88,6 +92,7 @@ export default function Button({
         target={href.startsWith("http") ? "_blank" : undefined}
         rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
         onClick={handleClick}
+        aria-label={ariaLabel}
       >
         {rippleElements}
         {children}
@@ -96,7 +101,7 @@ export default function Button({
   }
 
   return (
-    <button type={type} onClick={handleClick} className={styles}>
+    <button type={type} onClick={handleClick} className={styles} aria-label={ariaLabel}>
       {rippleElements}
       {children}
     </button>

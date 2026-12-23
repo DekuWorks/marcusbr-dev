@@ -10,7 +10,11 @@ export type ProjectFilter =
   | "saas"
   | "ai"
   | "client"
-  | "planning";
+  | "planning"
+  | "public-safety"
+  | "commerce"
+  | "infrastructure"
+  | "research";
 
 export type FeaturedProject = {
   id: string;
@@ -192,7 +196,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     liveUrl: "https://rigscout.co",
     caseStudyUrl: "/projects/rigscout/",
     featured: true,
-    filters: ["saas"],
+    filters: ["saas", "commerce"],
     conceptUI: false,
     problem:
       "PC builders bounce between retailer sites, spreadsheets, and forums to track prices, check compatibility, and catch deals — losing time and missing drops.",
@@ -247,7 +251,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     liveUrl: "https://www.bookmarked.online",
     caseStudyUrl: "/projects/bookmarked/",
     featured: true,
-    filters: ["saas", "client"],
+    filters: ["saas", "client", "commerce"],
     conceptUI: false,
     problem:
       "Readers use fragmented tools for tracking, reviews, clubs, and events — losing community connection and discovery opportunities.",
@@ -361,7 +365,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     liveUrl: "https://241runnersawareness.org",
     caseStudyUrl: "/projects/241runners/",
     featured: true,
-    filters: ["mobile", "client"],
+    filters: ["mobile", "client", "public-safety"],
     conceptUI: false,
     deviceFrame: true,
     problem:
@@ -421,7 +425,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     liveUrl: "https://241runnersawareness.org",
     caseStudyUrl: "/projects/241admin/",
     featured: false,
-    filters: ["mobile", "client"],
+    filters: ["mobile", "client", "public-safety"],
     conceptUI: false,
     deviceFrame: true,
     disclaimer:
@@ -567,63 +571,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     orbitPosition: [0.4, 0.95, 0.55],
   },
   {
-    id: "legend-of-waya",
-    name: "The Legend of Waya",
-    category: "Cinematic Book and Ecommerce Website",
-    synopsis:
-      "A cinematic book and commerce site for D.C. Wolf's Afro-Indigenous fantasy — identity, healing, and legacy, with preview, shop, and author world-building in one experience.",
-    longDescription:
-      "The Legend of Waya is a premium responsive site for the book: cinematic hero art, character and world pages, artwork gallery, author story, newsletter, and a modular checkout path for paperback, hardcover, and special editions.",
-    icon: asset("legend-of-waya", "icon.webp"),
-    screenshots: [asset("legend-of-waya", "screenshot-01.webp")],
-    screenshotAlts: [
-      "The Legend of Waya cinematic homepage hero with Preview the Book and Buy the Book",
-    ],
-    technologies: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "Stripe",
-    ],
-    status: "Active",
-    statusLabel: "DekuWorks · Cinematic Book Site",
-    accent: "#1AB3AB",
-    liveUrl: "https://legendofwaya.com",
-    repositoryUrl: "https://github.com/DekuWorks/legend-of-waya",
-    caseStudyUrl: "/projects/legend-of-waya/",
-    featured: true,
-    featuredCover: true,
-    studio: "DekuWorks",
-    filters: ["saas"],
-    conceptUI: false,
-    problem:
-      "A cinematic book needs a site that carries the world, the author, and a path to buy — without flattening the story into a generic shop template.",
-    solution:
-      "DekuWorks built a dark, art-led React site: hero and gallery from the approved mockup, character/world pages, and commerce hooks that can run Stripe, Shopify, or an external retailer link.",
-    features: [
-      "Cinematic homepage hero with preview and buy paths",
-      "Artwork gallery and world/character pages",
-      "Author story for D.C. Wolf",
-      "Newsletter capture and contact",
-      "Shop grid with modular Stripe / Shopify / external checkout",
-      "Custom domain on GitHub Pages (legendofwaya.com)",
-    ],
-    architecture:
-      "React + TypeScript + Vite on Tailwind, with Framer Motion and React Three Fiber for atmosphere. Supabase for auth, Postgres, storage, and RLS. Checkout is abstracted so Stripe, Shopify, or an external link can swap without rewriting the UI. Hosted on GitHub Pages at legendofwaya.com.",
-    developmentFocus:
-      "Live at legendofwaya.com on the apex domain. Gallery and the buy path are in the build; payment keys are still the gate.",
-    trackerPhase: "Live",
-    trackerProgress: 92,
-    trackerDetail:
-      "Apex domain is live — checkout keys are still wiring.",
-    lessonsLearned:
-      "Apex DNS and GoDaddy forwarding cannot share the zone — GitHub Pages only stays healthy when the domain answers on GitHub A records, not DPS forwards.",
-    orbitPosition: [0.72, 0.15, -0.52],
-  },
-  {
     id: "nexgrail",
     name: "NexGrail",
     category: "Trading-Card Collection Tracker for iPhone",
@@ -668,59 +615,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     lessonsLearned:
       "A public privacy page has to match the actual vault and share flows before review, not after.",
     orbitPosition: [1.05, -0.85, 0.15],
-    relatedProjectIds: ["pull-syndicate"],
-  },
-  {
-    id: "pull-syndicate",
-    name: "Pull Syndicate",
-    category: "Collectibles Brand and Community Site",
-    synopsis:
-      "Pull Syndicate is the collectibles brand at pullsyn.co — cards, LEGO, and community, with commerce still behind the brand site.",
-    longDescription:
-      "Phase 1 is a public brand site: homepage, about, community, events, and contact. Shop chrome is hidden. Stripe checkout, accounts, and admin are later phases. A future collection app stays a separate brand.",
-    icon: asset("pull-syndicate", "icon.webp"),
-    screenshots: [asset("pull-syndicate", "screenshot-01.webp")],
-    screenshotAlts: ["Pull Syndicate metal mark on a black field"],
-    technologies: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Supabase",
-    ],
-    status: "Active",
-    statusLabel: "Collectibles Brand",
-    accent: "#D4AF37",
-    liveUrl: "https://pullsyn.co",
-    repositoryUrl: "https://github.com/DekuWorks/pull-syndicate",
-    caseStudyUrl: "/projects/pull-syndicate/",
-    featured: true,
-    filters: ["saas"],
-    conceptUI: false,
-    studio: "DekuWorks",
-    problem:
-      "A collectibles brand needs a fast public home before a cart, or the shop launches with nowhere for people to land.",
-    solution:
-      "Pull Syndicate shipped the brand site first: Collect, Build, Belong, with events and contact. Checkout stays Phase 2.",
-    features: [
-      "Public brand site at pullsyn.co",
-      "About, community, events, and contact",
-      "Official metal PS mark and design system",
-      "Supabase-ready events and contact, with a local fallback",
-      "Shop, cart, and Stripe held for Phase 2",
-    ],
-    architecture:
-      "React 19, TypeScript, and Vite on Tailwind, deployed to GitHub Pages. Supabase is wired for events and contact. Stripe and server-priced checkout are Phase 2.",
-    developmentFocus:
-      "Brand site is live at pullsyn.co. Shop chrome is hidden and Stripe checkout is Phase 2.",
-    trackerPhase: "Live brand site",
-    trackerProgress: 55,
-    trackerDetail:
-      "Phase 1 shipped 21 Sep 2026 — commerce and accounts are next.",
-    lessonsLearned:
-      "Hiding the shop until prices are server-authoritative is cleaner than a cart that cannot charge.",
-    orbitPosition: [-0.15, 0.35, -0.95],
-    relatedProjectIds: ["nexgrail"],
   },
 ];
 
@@ -731,9 +625,7 @@ export const FEATURED_PROJECT_ORDER = [
   "bookmarked",
   "daypilot",
   "gridlock",
-  "legend-of-waya",
   "nexgrail",
-  "pull-syndicate",
   "questbound",
   "rigscout",
   "shuchu",
@@ -747,10 +639,49 @@ export const CURRENTLY_BUILDING_ORDER = [
   "daypilot",
   "gridlock",
   "nexgrail",
-  "pull-syndicate",
   "questbound",
   "rigscout",
   "shuchu",
+] as const;
+
+/** Full public registry, including 241 Admin. */
+export const PORTFOLIO_PROJECT_ORDER = [
+  "241admin",
+  "241runners",
+  "avryo",
+  "bookmarked",
+  "daypilot",
+  "gridlock",
+  "nexgrail",
+  "questbound",
+  "rigscout",
+  "shuchu",
+] as const;
+
+export const RETIRED_PROJECTS = [
+  {
+    id: "legend-of-waya",
+    name: "The Legend of Waya",
+    path: "/projects/legend-of-waya/",
+  },
+  {
+    id: "pull-syndicate",
+    name: "Pull Syndicate",
+    path: "/projects/pull-syndicate/",
+  },
+] as const;
+
+export const KEPT_PROJECT_IDS = [
+  "nexgrail",
+  "daypilot",
+  "avryo",
+  "gridlock",
+  "rigscout",
+  "shuchu",
+  "questbound",
+  "241runners",
+  "241admin",
+  "bookmarked",
 ] as const;
 
 export const PROJECT_FILTERS: {
@@ -761,7 +692,11 @@ export const PROJECT_FILTERS: {
   { id: "ai", label: "AI" },
   { id: "client", label: "Client" },
   { id: "mobile", label: "Mobile" },
+  { id: "commerce", label: "Commerce" },
+  { id: "infrastructure", label: "Infrastructure" },
   { id: "planning", label: "Planning" },
+  { id: "public-safety", label: "Public Safety" },
+  { id: "research", label: "Research" },
   { id: "saas", label: "SaaS" },
 ];
 
@@ -779,6 +714,16 @@ export function getCurrentlyBuildingProjects(): FeaturedProject[] {
 
 export function getProjectById(id: string): FeaturedProject | undefined {
   return FEATURED_PROJECTS.find((p) => p.id === id);
+}
+
+export function getPortfolioProjects(): FeaturedProject[] {
+  return PORTFOLIO_PROJECT_ORDER.map(
+    (id) => FEATURED_PROJECTS.find((p) => p.id === id)!,
+  );
+}
+
+export function isRetiredProjectId(id: string): boolean {
+  return RETIRED_PROJECTS.some((project) => project.id === id);
 }
 
 /** Linked companion / sibling projects, sorted alphabetically by name. */

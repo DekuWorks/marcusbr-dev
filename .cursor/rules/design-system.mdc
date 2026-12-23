@@ -1,0 +1,11 @@
+---
+description: Jade and gold design tokens for MarcusBR.dev.
+alwaysApply: true
+---
+
+# Design system
+
+- Background `#050807`, secondary `#0A100D`, jade `#3EB489`, emerald `#4ADE9A`, gold `#C9A227`, text `#F2F4F3`, muted `#9AA39E`.
+- Use existing tokens in `app/globals.css` and `tailwind.config.ts`. Do not import a new component library.
+- Match the approved cinematic mockup hierarchy. Keep official project icons and the approved portrait.
+- Generated artwork is concept art unless it is an approved owner asset.

@@ -1,16 +1,12 @@
 /**
- * @fileoverview Floating glass navbar with scroll-spy and mobile menu.
- *
- * Tracks active section via `getActiveSectionHref`, pausing during programmatic
- * scroll (`isScrollSpyPaused`). Emits liquid section-change events on nav.
- *
- * @see lib/scrollToSection.ts — anchor scrolling and spy pause lock
- * @see components/nav/* — scroll progress, magnetic links
+ * @fileoverview Floating glass navbar with homepage scroll-spy and route links.
  */
 
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, Download } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Button from "./Button";
@@ -24,6 +20,7 @@ import { useLiquidInteractionEmitter } from "@/hooks/useLiquidInteraction";
 import { useMotionEnabled } from "@/hooks/useEffectsPreference";
 import { hrefToSectionId } from "@/lib/liquid/interactionState";
 import { SITE } from "@/lib/site";
+import { SITE_NAV } from "@/lib/navigation";
 import {
   getActiveSectionHref,
   getSectionElements,
@@ -33,19 +30,17 @@ import {
   type SectionNavigateDetail,
 } from "@/lib/scrollToSection";
 
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
-] as const;
+const HASH_NAV = SITE_NAV.filter(
+  (item): item is (typeof SITE_NAV)[number] & { hash: string } =>
+    "hash" in item && Boolean(item.hash),
+);
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>(navLinks[0].href);
+  const [activeSection, setActiveSection] = useState("#home");
   const { emit, emitSectionFromHref } = useLiquidInteractionEmitter();
   const { motionEnabled } = useMotionEnabled();
   const prevSectionRef = useRef(activeSection);
@@ -57,15 +52,17 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNavClick = useCallback(
-    (href: string) => {
-      setActiveSection(href);
+  const handleHashClick = useCallback(
+    (hash: string) => {
+      setActiveSection(hash);
       emit({ type: "navPulse" });
-      emitSectionFromHref(href);
-      scrollToSection(href, motionEnabled);
-      window.history.pushState(null, "", href);
+      emitSectionFromHref(hash);
+      if (isHome) {
+        scrollToSection(hash, motionEnabled);
+        window.history.pushState(null, "", hash);
+      }
     },
-    [emit, emitSectionFromHref, motionEnabled],
+    [emit, emitSectionFromHref, isHome, motionEnabled],
   );
 
   const handleNavHover = useCallback(() => {
@@ -73,12 +70,12 @@ export default function Navbar() {
   }, [emit]);
 
   const updateActiveSection = useCallback(() => {
-    if (isScrollSpyPaused()) return;
-    const sectionIds = navLinks.map((link) => link.href.slice(1));
+    if (!isHome || isScrollSpyPaused()) return;
+    const sectionIds = HASH_NAV.map((link) => link.hash.slice(1));
     const sections = getSectionElements(sectionIds);
     const current = getActiveSectionHref(sections);
     setActiveSection(current);
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     const onSectionNavigate = (event: Event) => {
@@ -107,7 +104,6 @@ export default function Navbar() {
     };
   }, [updateActiveSection]);
 
-  // Close mobile drawer on Escape
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (event: KeyboardEvent) => {
@@ -117,11 +113,26 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
-  const linkClass = (href: string) =>
-    `nav-link nav-link-underline relative z-10 shrink-0 rounded-full px-2 py-1.5 text-[11px] tracking-[0.12em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-background 2xl:px-3 2xl:text-xs ${
-      activeSection === href
-        ? "font-medium text-jade-bright"
-        : "text-muted hover:text-cream"
+  const isActive = (item: (typeof SITE_NAV)[number]) => {
+    if ("hash" in item && item.hash) {
+      if (!isHome) return false;
+      if (item.id === "home") {
+        return activeSection === "#home" || activeSection === "/";
+      }
+      return activeSection === item.hash;
+    }
+    return pathname === item.href || pathname === item.href.replace(/\/$/, "");
+  };
+
+  const linkClass = (active: boolean, gold = false) =>
+    `nav-link nav-link-underline relative z-10 shrink-0 rounded-full px-2 py-1.5 text-[10px] tracking-[0.12em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-background 2xl:px-2.5 2xl:text-[11px] ${
+      active
+        ? gold
+          ? "font-medium text-gold-light"
+          : "font-medium text-jade-bright"
+        : gold
+          ? "text-gold/80 hover:text-gold-light"
+          : "text-muted hover:text-cream"
     }`;
 
   return (
@@ -136,14 +147,16 @@ export default function Navbar() {
               className="flex min-w-0 items-center gap-2 py-2.5 xl:gap-3"
               aria-label="Main navigation"
             >
-              <a
-                href="#home"
+              <Link
+                href="/"
                 onMouseEnter={handleNavHover}
                 onFocus={handleNavHover}
                 onClick={(event) => {
+                  if (!isHome) return;
                   event.preventDefault();
-                  handleNavClick("#home");
+                  handleHashClick("#home");
                 }}
+                aria-label="Marcus Brown home"
                 className={`relative z-10 flex min-w-0 shrink-0 items-center gap-2 rounded-sm text-cream transition-all duration-300 hover:text-jade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   scrolled ? "scale-[0.97]" : "scale-100"
                 }`}
@@ -156,46 +169,75 @@ export default function Navbar() {
                 >
                   Marcus Brown
                 </span>
-              </a>
+              </Link>
 
               <ul className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
-                {navLinks.map((link) => (
-                  <li key={link.href} className="shrink-0">
-                    <NavMagneticLink>
-                      <a
-                        href={link.href}
-                        onMouseEnter={handleNavHover}
-                        onFocus={handleNavHover}
-                        onClick={(event) => {
-                          event.preventDefault();
-                          handleNavClick(link.href);
-                        }}
-                        className={linkClass(link.href)}
-                        aria-current={
-                          activeSection === link.href ? "page" : undefined
-                        }
-                      >
-                        {activeSection === link.href && (
-                          <motion.span
-                            layoutId="nav-active-pill"
-                            className="nav-active-pill"
-                            transition={{
-                              type: "spring",
-                              stiffness: 380,
-                              damping: 30,
+                {SITE_NAV.map((item) => {
+                  const active = isActive(item);
+                  const gold = item.id === "command";
+                  const hash = "hash" in item ? item.hash : undefined;
+                  return (
+                    <li key={item.id} className="shrink-0">
+                      <NavMagneticLink>
+                        {hash ? (
+                          <a
+                            href={isHome ? hash : item.href}
+                            onMouseEnter={handleNavHover}
+                            onFocus={handleNavHover}
+                            onClick={(event) => {
+                              if (!isHome) return;
+                              event.preventDefault();
+                              handleHashClick(hash);
                             }}
-                          />
+                            className={linkClass(active, gold)}
+                            aria-current={active ? "page" : undefined}
+                          >
+                            {active && (
+                              <motion.span
+                                layoutId="nav-active-pill"
+                                className="nav-active-pill"
+                                transition={{
+                                  type: "spring",
+                                  stiffness: 380,
+                                  damping: 30,
+                                }}
+                              />
+                            )}
+                            <span className="relative z-10 uppercase tracking-[0.12em]">
+                              {item.label}
+                            </span>
+                          </a>
+                        ) : (
+                          <Link
+                            href={item.href}
+                            onMouseEnter={handleNavHover}
+                            onFocus={handleNavHover}
+                            className={linkClass(active, gold)}
+                            aria-current={active ? "page" : undefined}
+                          >
+                            {active && (
+                              <motion.span
+                                layoutId="nav-active-pill"
+                                className="nav-active-pill"
+                                transition={{
+                                  type: "spring",
+                                  stiffness: 380,
+                                  damping: 30,
+                                }}
+                              />
+                            )}
+                            <span className="relative z-10 uppercase tracking-[0.12em]">
+                              {item.label}
+                            </span>
+                          </Link>
                         )}
-                        <span className="relative z-10 uppercase tracking-[0.12em]">
-                          {link.label}
-                        </span>
-                      </a>
-                    </NavMagneticLink>
-                  </li>
-                ))}
+                      </NavMagneticLink>
+                    </li>
+                  );
+                })}
               </ul>
 
-              <div className="relative z-10 ml-auto hidden shrink-0 items-center gap-2 xl:flex xl:gap-3">
+              <div className="relative z-10 ml-auto hidden shrink-0 items-center gap-2 xl:flex">
                 <CommandPaletteHint />
                 <Button
                   href={SITE.resumePath}
@@ -206,20 +248,17 @@ export default function Navbar() {
                   <Download className="h-4 w-4" aria-hidden />
                   Resume
                 </Button>
-                <span
-                  onMouseEnter={handleNavHover}
-                  onFocus={handleNavHover}
-                  className="inline-flex"
+                <Button
+                  href={isHome ? "#contact" : "/#contact"}
+                  variant="primary"
+                  className="min-h-10 uppercase tracking-[0.12em]"
+                  onClick={() => {
+                    if (isHome) handleHashClick("#contact");
+                  }}
                 >
-                  <Button
-                    variant="primary"
-                    className="min-h-10 uppercase tracking-[0.12em]"
-                    onClick={() => handleNavClick("#contact")}
-                  >
-                    Let&apos;s Connect
-                    <ArrowUpRight className="btn-icon-shift h-4 w-4" aria-hidden />
-                  </Button>
-                </span>
+                  Let&apos;s Connect
+                  <ArrowUpRight className="btn-icon-shift h-4 w-4" aria-hidden />
+                </Button>
               </div>
 
               <button
@@ -252,41 +291,47 @@ export default function Navbar() {
           >
             <PortfolioContainer>
               <ul className="flex flex-col gap-1 py-4">
-                {navLinks.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      onMouseEnter={handleNavHover}
-                      onFocus={handleNavHover}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        handleNavClick(link.href);
-                        setMobileOpen(false);
-                      }}
-                      className={`nav-link relative flex min-h-11 items-center rounded-lg px-3 text-sm transition-colors hover:text-jade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade ${
-                        activeSection === link.href
-                          ? "font-medium text-jade-bright"
-                          : "text-muted"
-                      }`}
-                      aria-current={
-                        activeSection === link.href ? "page" : undefined
-                      }
-                    >
-                      {activeSection === link.href && (
-                        <motion.span
-                          layoutId="nav-active-pill-mobile"
-                          className="nav-active-pill nav-active-pill-drawer"
-                          transition={{
-                            type: "spring",
-                            stiffness: 380,
-                            damping: 30,
-                          }}
-                        />
-                      )}
-                      <span className="relative z-10">{link.label}</span>
-                    </a>
-                  </li>
-                ))}
+                {SITE_NAV.map((item) => {
+                  const active = isActive(item);
+                  const hash = "hash" in item ? item.hash : undefined;
+                  return (
+                    <li key={item.id}>
+                      <a
+                        href={hash ? (isHome ? hash : item.href) : item.href}
+                        onMouseEnter={handleNavHover}
+                        onFocus={handleNavHover}
+                        onClick={(event) => {
+                          if (hash && isHome) {
+                            event.preventDefault();
+                            handleHashClick(hash);
+                          }
+                          setMobileOpen(false);
+                        }}
+                        className={`nav-link relative flex min-h-11 items-center rounded-lg px-3 text-sm transition-colors hover:text-jade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade ${
+                          active
+                            ? item.id === "command"
+                              ? "font-medium text-gold-light"
+                              : "font-medium text-jade-bright"
+                            : "text-muted"
+                        }`}
+                        aria-current={active ? "page" : undefined}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="nav-active-pill-mobile"
+                            className="nav-active-pill nav-active-pill-drawer"
+                            transition={{
+                              type: "spring",
+                              stiffness: 380,
+                              damping: 30,
+                            }}
+                          />
+                        )}
+                        <span className="relative z-10">{item.label}</span>
+                      </a>
+                    </li>
+                  );
+                })}
                 <li className="pt-2">
                   <a
                     href={SITE.resumePath}
@@ -297,10 +342,12 @@ export default function Navbar() {
                     Download Resume
                   </a>
                   <a
-                    href="#contact"
+                    href={isHome ? "#contact" : "/#contact"}
                     onClick={(event) => {
-                      event.preventDefault();
-                      handleNavClick("#contact");
+                      if (isHome) {
+                        event.preventDefault();
+                        handleHashClick("#contact");
+                      }
                       setMobileOpen(false);
                     }}
                     className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-jade/30 bg-jade px-5 py-2.5 text-sm font-medium tracking-[0.12em] text-background uppercase transition-all hover:bg-jade/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-background"

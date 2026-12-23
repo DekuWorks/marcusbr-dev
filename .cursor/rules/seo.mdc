@@ -1,0 +1,11 @@
+---
+description: SEO rules for the static MarcusBR.dev export.
+alwaysApply: true
+---
+
+# SEO
+
+- Unique title, description, canonical, Open Graph, and Twitter metadata per public route.
+- Structured data must match visible content.
+- Sitemap lists only public kept routes. Retired project URLs stay out of the sitemap.
+- Use natural copy. Do not keyword-stuff or promise rankings.

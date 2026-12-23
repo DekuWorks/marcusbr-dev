@@ -370,7 +370,6 @@ export default function TechnologySystem() {
                         onMouseEnter={handleSkillHover}
                         onFocus={handleSkillHover}
                         aria-pressed={isSelected}
-                        aria-label={`${tech.name}${isSelected ? ", selected" : ""}. Show related projects.`}
                         className={`skill-row interactive-lift flex w-full min-h-12 items-center gap-3 rounded-xl border px-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                           isSelected
                             ? "border-jade/60 bg-jade/20 text-jade-bright shadow-glow-sm"

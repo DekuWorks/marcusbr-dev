@@ -8,18 +8,19 @@ import Section from "@/components/layout/Section";
 import CursorSpotlight from "@/components/liquid/CursorSpotlight";
 import { useMotionEnabled } from "@/hooks/useEffectsPreference";
 import { SITE } from "@/lib/site";
-import { stats as statsData } from "@/lib/technologies";
+import { getVerifiedMetrics } from "@/lib/metrics";
 
-const statIcons = {
-  Code2,
-  FolderKanban,
-  Rocket,
-  Brain,
+const metricIcons = {
+  projects: FolderKanban,
+  live: Rocket,
+  roadmap: Code2,
+  initiatives: Brain,
+  education: Brain,
 } as const;
 
-const stats = statsData.map((stat) => ({
-  ...stat,
-  icon: statIcons[stat.icon],
+const stats = getVerifiedMetrics().slice(0, 4).map((metric) => ({
+  ...metric,
+  icon: metricIcons[metric.id as keyof typeof metricIcons] ?? FolderKanban,
 }));
 
 export default function AboutStatsTech() {
@@ -85,7 +86,7 @@ export default function AboutStatsTech() {
             aria-label="Career statistics"
           >
             {stats.map((stat) => (
-              <CursorSpotlight key={stat.label} className="rounded-xl">
+              <CursorSpotlight key={stat.id} className="rounded-xl">
                 <div className="glass-card interactive-lift flex h-full flex-col items-center justify-center rounded-xl border border-jade/15 p-4 text-center sm:p-5">
                   <stat.icon className="mb-2 h-6 w-6 text-jade" aria-hidden />
                   <p className="text-2xl font-bold text-jade-bright sm:text-3xl">

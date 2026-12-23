@@ -1,0 +1,11 @@
+---
+description: Security rules for the public static portfolio.
+alwaysApply: true
+---
+
+# Security
+
+- Never commit secrets, service-role keys, or private documents.
+- Do not put private Command Center, finance, or partner data in the static export.
+- Contact in this slice uses approved mailto, resume, and social links. Do not fake a secure form backend.
+- Do not hotlink remote brand assets. Store approved files locally.

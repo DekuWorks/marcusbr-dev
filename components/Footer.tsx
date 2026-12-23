@@ -1,29 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import { GitHubIcon, LinkedInIcon } from "./icons/SocialIcons";
 import SiteLogo from "./SiteLogo";
 import CommandPaletteHint from "./CommandPaletteHint";
-import SectionHashLink from "@/components/nav/SectionHashLink";
 import PortfolioContainer from "@/components/layout/PortfolioContainer";
 import { CINEMATIC_ASSETS } from "@/lib/cinematic/assets";
+import { PUBLIC_ROUTE_LINKS, SITE_NAV } from "@/lib/navigation";
 import { SITE } from "@/lib/site";
-
-const quickLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
-] as const;
-
-const services = [
-  "Full-Stack Development",
-  "AI Engineering",
-  "SaaS Product Development",
-  "Mobile App Development",
-  "Cloud Architecture",
-  "Technical Consulting",
-] as const;
 
 export default function Footer() {
   return (
@@ -39,18 +22,16 @@ export default function Footer() {
         />
       </div>
       <PortfolioContainer className="relative z-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="gold-rule mb-10" aria-hidden />
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <SectionHashLink
-              href="#home"
-              className="inline-flex items-center gap-2 text-cream"
-            >
+            <Link href="/" className="inline-flex items-center gap-2 text-cream">
               <SiteLogo />
               <span className="font-bold">Marcus Brown</span>
-            </SectionHashLink>
+            </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              Senior Full-Stack Developer and AI Engineer building scalable SaaS
-              platforms, mobile apps, and AI-powered products through DekuWorks.
+              Senior Full-Stack Developer and AI Engineer building public
+              products and planned DekuWorks initiatives through 2032.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
@@ -78,41 +59,45 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-sm font-semibold tracking-wide text-cream uppercase">
-                Quick Links
-              </h2>
-              <ul className="mt-4 space-y-2">
-                {quickLinks.map((link) => (
-                  <li key={link.href}>
-                    <SectionHashLink
-                      href={link.href}
-                      className="text-sm text-muted transition-colors hover:text-jade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade rounded-sm"
-                    >
-                      {link.label}
-                    </SectionHashLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className="text-sm font-semibold tracking-wide text-cream uppercase">
-                Services
-              </h2>
-              <ul className="mt-4 space-y-2">
-                {services.map((service) => (
-                  <li key={service} className="text-sm text-muted">
-                    {service}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div>
+            <h2 className="text-sm font-semibold tracking-wide text-cream uppercase">
+              Navigate
+            </h2>
+            <ul className="mt-4 space-y-2">
+              {SITE_NAV.map((link) => (
+                <li key={link.id}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted transition-colors hover:text-jade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade rounded-sm"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div>
             <h2 className="text-sm font-semibold tracking-wide text-cream uppercase">
-              Let&apos;s Connect
+              Public routes
+            </h2>
+            <ul className="mt-4 space-y-2">
+              {PUBLIC_ROUTE_LINKS.map((link) => (
+                <li key={link.id}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted transition-colors hover:text-jade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade rounded-sm"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-sm font-semibold tracking-wide text-cream uppercase">
+              Connect
             </h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
@@ -125,22 +110,6 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={`sms:${SITE.phone}`}
-                  className="text-muted transition-colors hover:text-jade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade rounded-sm"
-                >
-                  {SITE.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE.url}
-                  className="text-muted transition-colors hover:text-jade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade rounded-sm"
-                >
-                  marcusbr.dev
-                </a>
-              </li>
-              <li>
-                <a
                   href={SITE.resumePath}
                   download={SITE.resumeFilename}
                   className="text-muted transition-colors hover:text-jade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade rounded-sm"
@@ -148,13 +117,14 @@ export default function Footer() {
                   Download resume
                 </a>
               </li>
+              <li className="text-muted">{SITE.location}</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 border-t border-jade/10 pt-6 text-center">
           <p className="text-sm text-muted">
-            &copy; {new Date().getFullYear()} Marcus Brown &bull; DekuWorks &bull;
+            &copy; {new Date().getFullYear()} Marcus Brown · DekuWorks LLC ·
             marcusbr.dev
           </p>
         </div>

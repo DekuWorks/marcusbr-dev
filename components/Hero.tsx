@@ -2,18 +2,9 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  ChevronDown,
-  Download,
-  Mail,
-  MapPin,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin, Sparkles, Users } from "lucide-react";
 import Button from "./Button";
 import MagneticButton from "@/components/motion/MagneticButton";
-import AnimatedRoles from "@/components/cinematic/AnimatedRoles";
 import PortfolioContainer from "@/components/layout/PortfolioContainer";
 import ReadableCopy from "@/components/layout/ReadableCopy";
 import TiltCard from "@/components/motion/TiltCard";
@@ -21,18 +12,12 @@ import { useMotionEnabled } from "@/hooks/useEffectsPreference";
 import { GitHubIcon, LinkedInIcon } from "./icons/SocialIcons";
 import { CINEMATIC_ASSETS } from "@/lib/cinematic/assets";
 import { SITE } from "@/lib/site";
-import { stats as careerStats } from "@/lib/technologies";
 
 const statusBadges = [
   { icon: Sparkles, label: "Available for Opportunities" },
   { icon: Users, label: "Open to Collaboration" },
   { icon: MapPin, label: `Based in ${SITE.location}` },
 ] as const;
-
-/** Compact hero stats — values come only from `lib/technologies` (no invented metrics). */
-const heroStats = careerStats.filter((stat) =>
-  ["Years Coding", "Projects Built", "Platforms Launched"].includes(stat.label),
-);
 
 export default function Hero() {
   const { motionEnabled } = useMotionEnabled();
@@ -76,7 +61,6 @@ export default function Hero() {
       aria-labelledby="hero-heading"
       className="cinematic-hero relative w-full min-h-[min(100dvh,960px)] overflow-hidden pt-[max(7rem,env(safe-area-inset-top,0px)+5rem)] pb-20 sm:pb-24 lg:pb-28 lg:pt-32"
     >
-      {/* Hero-local lighting plane — behind portrait, never over the face */}
       <div className="cinematic-hero__lighting pointer-events-none absolute inset-0 z-0" aria-hidden>
         <Image
           src={CINEMATIC_ASSETS.heroLighting}
@@ -92,31 +76,33 @@ export default function Hero() {
       <PortfolioContainer className="relative z-10">
         <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(320px,1fr)_minmax(280px,0.95fr)] lg:gap-14 xl:grid-cols-[minmax(380px,1.05fr)_minmax(320px,0.9fr)] xl:gap-16">
           <div className="text-center lg:text-left">
-            <motion.div {...fade(0.08)}>
-              <AnimatedRoles className="mb-4" />
-            </motion.div>
+            <motion.p {...fade(0.08)} className="v2-kicker mb-4 justify-center lg:justify-start">
+              DekuWorks LLC · Vision 2032
+            </motion.p>
 
             <motion.h1
               id="hero-heading"
               {...fade(0.16)}
-              className="text-[clamp(2.35rem,5.5vw,3.75rem)] font-bold tracking-tight text-cream lg:leading-[1.08]"
+              className="v2-display"
             >
-              Hi, I&apos;m Marcus{" "}
-              <span className="text-jade-bright">Brown</span>
+              Engineering the{" "}
+              <span className="text-jade-bright">Future.</span>
             </motion.h1>
 
             <motion.p
               {...fade(0.22)}
               className="mt-4 text-lg font-medium text-cream/90 sm:text-xl"
             >
-              Senior Full Stack Developer,{" "}
-              <span className="text-jade-bright">AI Engineer</span> &amp; Mobile
-              Application Developer
+              {SITE.name} · {SITE.title}
             </motion.p>
 
             <motion.div {...fade(0.28)}>
               <ReadableCopy className="mx-auto mt-5 text-base leading-relaxed text-muted lg:mx-0">
-                <p>{SITE.recruiterSummary}</p>
+                <p>
+                  I design and ship SaaS platforms, mobile apps, secure APIs, and
+                  AI-assisted products. Public work stays grounded in verified
+                  projects, employment, and planned initiatives through 2032.
+                </p>
               </ReadableCopy>
             </motion.div>
 
@@ -130,54 +116,21 @@ export default function Hero() {
                   variant="primary"
                   className="min-h-11 w-full sm:w-auto"
                 >
-                  View My Work
+                  Explore Projects
                   <ArrowRight className="btn-icon-shift h-4 w-4" aria-hidden />
                 </Button>
               </MagneticButton>
               <MagneticButton className="w-full sm:w-auto">
                 <Button
-                  href={SITE.resumePath}
-                  download={SITE.resumeFilename}
-                  variant="secondary"
+                  href="/future-plans/"
+                  variant="gold"
                   className="min-h-11 w-full sm:w-auto"
                 >
-                  <Download className="h-4 w-4" aria-hidden />
-                  Download Resume
-                </Button>
-              </MagneticButton>
-              <MagneticButton>
-                <Button
-                  href={`mailto:${SITE.email}`}
-                  variant="secondary"
-                  className="min-h-11 min-w-11 px-3"
-                  aria-label="Email Marcus Brown"
-                >
-                  <Mail className="h-4 w-4" />
+                  Future Plans
+                  <ArrowRight className="btn-icon-shift h-4 w-4" aria-hidden />
                 </Button>
               </MagneticButton>
             </motion.div>
-
-            {heroStats.length > 0 && (
-              <motion.dl
-                {...fade(0.4)}
-                className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-2 lg:mx-0 lg:max-w-lg"
-                aria-label="Career statistics"
-              >
-                {heroStats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-xl border border-jade-border bg-card/90 px-2.5 py-3 text-center"
-                  >
-                    <dt className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted sm:text-[11px]">
-                      {stat.label}
-                    </dt>
-                    <dd className="mt-0.5 text-lg font-bold text-jade-bright sm:text-xl">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </motion.dl>
-            )}
 
             <motion.div
               {...fade(0.42)}
@@ -201,14 +154,6 @@ export default function Hero() {
               >
                 <LinkedInIcon className="h-5 w-5" />
               </a>
-              <a
-                href={`mailto:${SITE.email}`}
-                className="social-icon-btn flex h-11 w-11 items-center justify-center rounded-lg border border-jade-border bg-card/60 text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                aria-label="Send email"
-                role="listitem"
-              >
-                <Mail className="h-5 w-5" />
-              </a>
             </motion.div>
           </div>
 
@@ -220,7 +165,6 @@ export default function Hero() {
               <div className="hero-portrait-glow" aria-hidden />
               <div className="hero-portrait-rim" aria-hidden />
               <TiltCard maxTilt={5} className="h-full">
-                {/* Solid plate under photo — no backdrop-blur sampling of WebGL/video */}
                 <div className="hero-portrait-frame relative flex h-full items-center justify-center overflow-hidden rounded-2xl">
                   <Image
                     src="/marcus-brown.webp"
@@ -234,8 +178,9 @@ export default function Hero() {
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/95 to-transparent p-4 pt-16">
                     <div className="rounded-xl border border-jade-border bg-card/90 p-3">
                       <p className="text-sm font-semibold text-cream">
-                        Marcus <span className="text-jade-bright">B.</span>, 29
+                        Marcus Brown
                       </p>
+                      <p className="mt-1 text-xs text-muted">{SITE.location}</p>
                     </div>
                   </div>
                 </div>
@@ -266,9 +211,9 @@ export default function Hero() {
       </PortfolioContainer>
 
       <a
-        href="#projects"
+        href="#metrics"
         className="cinematic-scroll-cue"
-        aria-label="Scroll to featured projects"
+        aria-label="Scroll to verified metrics"
       >
         <span>Scroll</span>
         <ChevronDown className="h-4 w-4" aria-hidden />
