@@ -12,7 +12,7 @@ Only mark a task complete after its acceptance criteria are verified.
 - [x] `/portfolio/`, `/future-plans/`, `/innovation/`, case studies, `/command/` gate
 - [x] SEO, accessibility, retired URL handling
 - [x] Vitest and Playwright coverage
-- [ ] Review PR without merge or deploy
+- [x] Review PR without merge or deploy
 
 ## Out of scope
 
