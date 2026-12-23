@@ -27,10 +27,10 @@ export default function Footer() {
           <div>
             <Link href="/" className="inline-flex items-center gap-2 text-cream">
               <SiteLogo />
-              <span className="font-bold">Marcus Brown</span>
+              <span className="font-bold">{SITE.name}</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              Senior Full-Stack Developer and AI Engineer building public
+              {SITE.title} building public
               products and planned DekuWorks initiatives through 2032.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -124,7 +124,7 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-jade/10 pt-6 text-center">
           <p className="text-sm text-muted">
-            &copy; {new Date().getFullYear()} Marcus Brown · DekuWorks LLC ·
+            &copy; {new Date().getFullYear()} {SITE.name} · DekuWorks LLC ·
             marcusbr.dev
           </p>
         </div>
