@@ -156,7 +156,7 @@ export default function Navbar() {
                   event.preventDefault();
                   handleHashClick("#home");
                 }}
-                aria-label="Marcus Brown home"
+                aria-label={`${SITE.name} home`}
                 className={`relative z-10 flex min-w-0 shrink-0 items-center gap-2 rounded-sm text-cream transition-all duration-300 hover:text-jade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   scrolled ? "scale-[0.97]" : "scale-100"
                 }`}
@@ -167,7 +167,7 @@ export default function Navbar() {
                     scrolled ? "text-sm" : "text-sm sm:text-base"
                   }`}
                 >
-                  Marcus Brown
+                  {SITE.name}
                 </span>
               </Link>
 

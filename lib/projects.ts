@@ -1,3 +1,5 @@
+import { SITE } from "@/lib/site";
+
 export type ProjectStatus =
   | "Planning"
   | "In Development"
@@ -751,7 +753,7 @@ export function isConceptScreenshot(
 }
 
 export function getProjectMetadata(project: FeaturedProject) {
-  const title = `${project.name} | ${project.statusLabel} by Marcus Brown`;
+  const title = `${project.name} | ${project.statusLabel} by ${SITE.name}`;
   const description = project.synopsis;
   const url = `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://marcusbr.dev"}/projects/${project.id}/`;
   const image = project.screenshots[0];

@@ -31,12 +31,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Marcus Brown | Senior Full Stack Developer & AI Engineer",
-    template: "%s | Marcus Brown",
+    default: `${SITE.name} | ${SITE.title}`,
+    template: `%s | ${SITE.name}`,
   },
   description: SITE_DESCRIPTION,
   keywords: [
     "Marcus Brown",
+    SITE.name,
+    "STEM Engineer",
     "Senior Full-Stack Developer",
     "AI Engineer",
     "SaaS Developer",
@@ -60,10 +62,10 @@ export const metadata: Metadata = {
     canonical: SITE.url,
   },
   openGraph: {
-    title: "Marcus Brown | Senior Full Stack Developer & AI Engineer",
+    title: `${SITE.name} | ${SITE.title}`,
     description: SITE_DESCRIPTION,
     url: SITE.url,
-    siteName: "Marcus Brown Portfolio",
+    siteName: `${SITE.name} Portfolio`,
     locale: "en_US",
     type: "website",
     images: [
@@ -71,13 +73,13 @@ export const metadata: Metadata = {
         url: "/marcus-brown.jpg",
         width: 576,
         height: 1024,
-        alt: "Marcus Brown — Senior Full Stack Developer & AI Engineer",
+        alt: `${SITE.name} — ${SITE.title}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Marcus Brown | Senior Full Stack Developer & AI Engineer",
+    title: `${SITE.name} | ${SITE.title}`,
     description: SITE_DESCRIPTION,
     images: ["/marcus-brown.jpg"],
   },

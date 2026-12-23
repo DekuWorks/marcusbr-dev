@@ -18,6 +18,7 @@ import SectionErrorBoundary from "@/components/SectionErrorBoundary";
 import TechnologySystemSkeleton from "@/components/skeletons/TechnologySystemSkeleton";
 import ExperienceSkeleton from "@/components/skeletons/ExperienceSkeleton";
 import { SITE_DESCRIPTION, buildPageMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 const TechnologySystem = dynamic(
   () => import("@/components/sections/TechnologySystem"),
@@ -29,7 +30,7 @@ const Experience = dynamic(() => import("@/components/Experience"), {
 const VisionTimeline = dynamic(() => import("@/components/home/VisionTimeline"));
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Engineering the Future",
+  title: SITE.title,
   description: SITE_DESCRIPTION,
   path: "/",
 });

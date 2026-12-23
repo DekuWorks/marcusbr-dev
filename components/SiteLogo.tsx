@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SITE } from "@/lib/site";
 
 type SiteLogoProps = {
   className?: string;
@@ -12,7 +13,7 @@ export default function SiteLogo({
   return (
     <Image
       src="/logo.webp"
-      alt="Marcus Brown logo"
+      alt={`${SITE.name} logo`}
       width={633}
       height={346}
       className={`object-contain ${className}`}

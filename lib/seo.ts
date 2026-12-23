@@ -11,7 +11,7 @@ import { SITE } from "@/lib/site";
 import type { FeaturedProject } from "@/lib/projects";
 
 export const SITE_DESCRIPTION =
-  "Marcus Brown is a Senior Full Stack Developer and AI Engineer with 8+ years building SaaS platforms, native and cross-platform mobile apps, secure APIs, and AI-assisted product experiences with React, TypeScript, Swift/SwiftUI, Flutter, React Native, .NET, Python/FastAPI, Rails, Supabase, Azure, and AWS.";
+  `${SITE.name} is a ${SITE.title} with 8+ years building software, mobile apps, secure APIs, and AI-assisted products, with a research roadmap spanning robotics, electronics, and embedded systems.`;
 
 export function getSiteUrl(): string {
   return process.env.NEXT_PUBLIC_SITE_URL ?? SITE.url;
@@ -30,6 +30,7 @@ export function buildPersonJsonLd() {
     "@type": "Person",
     "@id": `${getSiteUrl()}/#person`,
     name: SITE.name,
+    alternateName: "Marcus Brown",
     url: SITE.url,
     email: SITE.email,
     jobTitle: SITE.title,
@@ -45,6 +46,7 @@ export function buildPersonJsonLd() {
     knowsAbout: [
       "Full-Stack Development",
       "AI Engineering",
+      "STEM Engineering",
       "SaaS",
       "React",
       "Next.js",
@@ -63,7 +65,7 @@ export function buildWebSiteJsonLd() {
   return {
     "@type": "WebSite",
     "@id": `${getSiteUrl()}/#website`,
-    name: "Marcus Brown Portfolio",
+    name: `${SITE.name} Portfolio`,
     url: getSiteUrl(),
     description: SITE_DESCRIPTION,
     inLanguage: "en-US",
@@ -164,7 +166,7 @@ const DEFAULT_OG_IMAGE = {
   url: "/marcus-brown.jpg",
   width: 576,
   height: 1024,
-  alt: "Marcus Brown — Senior Full Stack Developer & AI Engineer",
+  alt: `${SITE.name} — ${SITE.title}`,
 } as const;
 
 export function buildDefaultOpenGraph(
@@ -176,7 +178,7 @@ export function buildDefaultOpenGraph(
     title,
     description,
     url,
-    siteName: "Marcus Brown Portfolio",
+    siteName: `${SITE.name} Portfolio`,
     locale: "en_US" as const,
     type: "website" as const,
     images: [DEFAULT_OG_IMAGE],
